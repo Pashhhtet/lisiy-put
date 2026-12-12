@@ -32,12 +32,13 @@ jobs:
         run: npm test
       - if: steps.ver.outputs.new == 'yes'
         run: npm run check
-      - name: Create tag
+      - name: Create release
         if: steps.ver.outputs.new == 'yes'
         shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git tag "v${{ steps.ver.outputs.v }}" || true
-          git push origin "v${{ steps.ver.outputs.v }}" || true
+          gh release create "v${{ steps.ver.outputs.v }}" --target "${{ github.sha }}" --title "Лисий путь ${{ steps.ver.outputs.v }}" --notes "Обновление игры. Сохранения не пропадают."
       - if: steps.ver.outputs.new == 'yes'
         run: npx electron-builder --win nsis --publish always
         env:
