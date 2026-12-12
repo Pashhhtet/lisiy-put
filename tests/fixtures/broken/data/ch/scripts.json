@@ -1,0 +1,12 @@
+{
+  "a": [{"run":"nope"},{"give":"ghost_item"},{"say":"nobody","t":"Привет"},{"go":"nowhere"},{"anim":"nope"},{"anim":"idle"}],
+  "b": [
+    {"brawl":"no_level"},
+    {"quest":"no_quest"},
+    {"npc":"no_npc"},
+    {"if":["has:ghost_has"],"then":[]},
+    {"present":"что","ok":["ghost_ok"],"match":{"ghost_match":"a"}},
+    {"give":"toString"},
+    {"run":"constructor"}
+  ]
+}

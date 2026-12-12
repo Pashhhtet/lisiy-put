@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.DS_Store
+tools/.venv/
+__pycache__/
+_archive/
+Claude outputs/
+.d.tgz
+assets/_src/
+assets/_raw/
+assets/_old/
+_to_delete/
+*.tgz

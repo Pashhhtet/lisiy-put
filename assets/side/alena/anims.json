@@ -1,0 +1,133 @@
+{
+ "scale": 0.272,
+ "anims": {
+  "idle": {
+   "file": "idle.png",
+   "fw": 69,
+   "fh": 93,
+   "n": 6,
+   "ax": 43,
+   "ay": 92
+  },
+  "run": {
+   "file": "run.png",
+   "fw": 80,
+   "fh": 92,
+   "n": 8,
+   "ax": 56,
+   "ay": 91
+  },
+  "jump": {
+   "file": "jump.png",
+   "fw": 76,
+   "fh": 100,
+   "n": 3,
+   "ax": 52,
+   "ay": 99
+  },
+  "fall": {
+   "file": "fall.png",
+   "fw": 75,
+   "fh": 91,
+   "n": 2,
+   "ax": 39,
+   "ay": 90
+  },
+  "land": {
+   "file": "land.png",
+   "fw": 66,
+   "fh": 80,
+   "n": 2,
+   "ax": 52,
+   "ay": 79
+  },
+  "punch1": {
+   "file": "punch1.png",
+   "fw": 104,
+   "fh": 94,
+   "n": 4,
+   "ax": 59,
+   "ay": 93
+  },
+  "punch2": {
+   "file": "punch2.png",
+   "fw": 103,
+   "fh": 95,
+   "n": 4,
+   "ax": 59,
+   "ay": 94
+  },
+  "kick": {
+   "file": "kick.png",
+   "fw": 117,
+   "fh": 96,
+   "n": 6,
+   "ax": 47,
+   "ay": 94
+  },
+  "airkick": {
+   "file": "airkick.png",
+   "fw": 119,
+   "fh": 95,
+   "n": 4,
+   "ax": 55,
+   "ay": 94
+  },
+  "hurt": {
+   "file": "hurt.png",
+   "fw": 109,
+   "fh": 101,
+   "n": 2,
+   "ax": 58,
+   "ay": 100
+  },
+  "knockdown": {
+   "file": "knockdown.png",
+   "fw": 130,
+   "fh": 98,
+   "n": 5,
+   "ax": 66,
+   "ay": 97
+  },
+  "getup": {
+   "file": "getup.png",
+   "fw": 111,
+   "fh": 97,
+   "n": 4,
+   "ax": 56,
+   "ay": 96
+  },
+  "ko": {
+   "file": "ko.png",
+   "fw": 133,
+   "fh": 74,
+   "n": 4,
+   "ax": 67,
+   "ay": 73
+  },
+  "dodge": {
+   "file": "dodge.png",
+   "fw": 115,
+   "fh": 110,
+   "n": 6,
+   "ax": 58,
+   "ay": 109
+  },
+  "hang": {
+   "file": "hang.png",
+   "fw": 88,
+   "fh": 125,
+   "n": 2,
+   "ax": 44,
+   "ay": 124
+  },
+  "climb": {
+   "file": "climb.png",
+   "fw": 118,
+   "fh": 152,
+   "n": 5,
+   "ax": 59,
+   "ay": 151
+  }
+ }
+}

@@ -1,0 +1,117 @@
+// Диалоги в стиле визуальной новеллы: портрет с эмоциями, печать текста со звуком, выбор реплик.
+// updateDialog вызывается из play/movement.js, запуск диалогов — из story/runtime.js.
+import { look } from '../engine/sprites.js';
+import { renderPortrait, speak, tickPortraits } from '../engine/portraits.js';
+import { sfx } from '../engine/audio.js';
+
+const el = {}, por = { ctx: null };
+let cur = null, speed = 42, getState = () => null;
+export const dialog = { get open() { return !!cur; }, get choosing() { return !!(cur && cur.choice); } };
+
+export function initDialog(stateFn) {
+  for (const id of ['dlg', 'who', 'txt', 'opts', 'more', 'por']) el[id] = document.getElementById(id);
+  getState = stateFn;
+  el.dlg.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; advance(); });
+}
+export function setTextSpeed(v) { speed = v; }
+
+function show(who, emo, thought) {
+  const c = who ? look(who, getState()) : null;
+  el.dlg.hidden = false;
+  el.dlg.classList.toggle('narr', !c);
+  el.dlg.classList.toggle('thought', !!thought);
+  el.who.textContent = c ? c.name : '';
+  el.who.style.setProperty('--nc', c ? c.color || '#f0a35e' : '#f0a35e');
+  el.por.hidden = !c;
+  if (c) {
+    cur.look = c; cur.emo = emo || 'calm';
+    if (!renderPortrait(el.por, who, c, cur.emo)) { el.por.hidden = true; por.sig = null; return; }
+    const sig = who + '|' + (emo || 'calm');
+    if (sig !== por.sig) { // новый говорящий или новая эмоция — портрет «выпрыгивает»
+      el.por.classList.remove('pop'); void el.por.offsetWidth; el.por.classList.add('pop');
+      el.por.classList.toggle('shake', emo === 'shock' || emo === 'angry' || emo === 'fear');
+      por.sig = sig;
+    }
+  } else por.sig = null;
+}
+
+export function say(who, text, emo, thought) {
+  return new Promise((res) => {
+    cur = { who, full: String(text), i: 0, acc: 0, res, voice: (who && look(who, getState()) || {}).voice || 520 };
+    el.opts.innerHTML = ''; el.txt.textContent = ''; el.more.hidden = true;
+    show(who, emo, thought);
+  });
+}
+
+export function choose(who, text, options, emo) {
+  return new Promise((res) => {
+    cur = { who, full: String(text || ''), i: 0, acc: 0, choice: true, res, voice: 520, opts: options, sel: 0, armAt: now() + 450 };
+    el.txt.textContent = ''; el.more.hidden = true;
+    show(who, emo, false);
+    el.opts.innerHTML = '';
+    options.forEach((o, k) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = `${k + 1}. ${o}`;
+      b.addEventListener('click', () => pick(k));
+      b.addEventListener('pointerenter', () => setSel(k));
+      el.opts.append(b);
+    });
+    setSel(0);
+    if (!cur.full) { cur.i = 0; }
+  });
+}
+function setSel(k) { if (!cur || !cur.choice) return; cur.sel = k; [...el.opts.children].forEach((b, i) => b.classList.toggle('on', i === k)); }
+function pick(k) {
+  if (!cur || !cur.choice) return;
+  sfx('select');
+  const r = cur.res; cur = null; el.opts.innerHTML = ''; hideSoon(); r(k);
+}
+function hideSoon() { setTimeout(() => { if (!cur) { el.dlg.hidden = true; el.dlg.classList.remove('talking'); por.sig = null; } }, 0); }
+
+const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+
+// Защита от случайного выбора: при зажатой клавише (автоповтор) и первые 0,45 с после появления вариантов
+// выбор не срабатывает — нужно отпустить и нажать заново.
+export function dialogKey(a, repeat = false) {
+  if (!cur) return false;
+  if (cur.choice) {
+    const n = cur.opts.length;
+    const armed = !repeat && now() >= cur.armAt;
+    if ((a === 'act' || /^c\d$/.test(a)) && cur.i >= cur.full.length && !armed) { el.opts.classList.add('wait'); return true; }
+    el.opts.classList.remove('wait');
+    if (a === 'up') setSel((cur.sel + n - 1) % n);
+    else if (a === 'down') setSel((cur.sel + 1) % n);
+    else if (a === 'act') { if (cur.i < cur.full.length) { cur.i = cur.full.length; el.txt.textContent = cur.full; cur.armAt = Math.max(cur.armAt, now() + 350); } else pick(cur.sel); }
+    else if (/^c\d$/.test(a)) { const k = +a[1] - 1; if (k < n) pick(k); }
+    return true;
+  }
+  if (a === 'act') advance();
+  return true;
+}
+function advance() {
+  if (!cur || cur.choice) return;
+  if (cur.i < cur.full.length) { cur.i = cur.full.length; el.txt.textContent = cur.full; el.more.hidden = false; return; }
+  const r = cur.res; cur = null; hideSoon(); r();
+}
+
+export function updateDialog(dt) {
+  tickPortraits(dt);
+  if (!cur) return;
+  const talking = cur.i < cur.full.length;
+  el.dlg.classList.toggle('talking', talking && !!cur.look);
+  if (cur.i < cur.full.length) {
+    cur.acc += dt * speed;
+    let typed = 0;
+    while (cur.acc >= 1 && cur.i < cur.full.length) {
+      cur.i++; cur.acc -= 1; typed++;
+      const ch = cur.full[cur.i - 1];
+      if (cur.look && !el.dlg.classList.contains('thought')) speak(el.por, ch);
+      if (/[.,!?…—]/.test(ch)) cur.acc -= 3;
+    }
+    if (typed) {
+      el.txt.textContent = cur.full.slice(0, cur.i);
+      if (cur.i % 2 === 0 && !/\s/.test(cur.full[cur.i - 1] || ' ')) sfx('blip', cur.voice);
+    }
+    if (cur.i >= cur.full.length) { speak(el.por, ' '); if (!cur.choice) el.more.hidden = false; }
+  }
+}

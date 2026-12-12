@@ -1,0 +1,78 @@
+{
+  "title": "Лисий путь",
+  "subtitle": "Пролог и Глава 1 — «Огни Неограда»",
+  "player": "alena",
+  "start": {
+    "chapter": "ch1",
+    "scene": "home",
+    "x": 3,
+    "y": 3,
+    "dir": "left",
+    "quest": "pack"
+  },
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "Пролог и Глава 1",
+      "scripts": [
+        "data/ch1/prologue_night1.json",
+        "data/ch1/night2.json",
+        "data/ch1/night3.json",
+        "data/ch1/common.json",
+        "data/ch1/secrets.json"
+      ],
+      "maps": [
+        "home",
+        "village",
+        "city",
+        "party",
+        "mia_yard",
+        "mia_apt",
+        "darkroom",
+        "archive",
+        "pawnshop",
+        "police",
+        "lowtown",
+        "chapel",
+        "station",
+        "sanctum",
+        "editorial",
+        "hospital",
+        "sec_den",
+        "sec_zarya",
+        "sec_neon",
+        "sec_basement",
+        "sec_shrine"
+      ],
+      "barks": "data/ch1/barks.json"
+    }
+  ],
+  "relations": {
+    "mom": "Мама",
+    "mia": "Даша",
+    "kai": "Кай"
+  },
+  "places": {
+    "home": "Дом в Лисьем Логе",
+    "village": "Лисий Лог",
+    "city": "Неоград",
+    "party": "Клуб «Неон»",
+    "mia_yard": "Двор на Котельной",
+    "mia_apt": "Квартира Даши",
+    "darkroom": "Проявочная «Негатив»",
+    "archive": "Газетный архив",
+    "pawnshop": "Подвал «Монеты»",
+    "police": "Полицейский участок",
+    "lowtown": "Нижний город",
+    "chapel": "Часовня",
+    "station": "Станция «Лисья тропа»",
+    "sanctum": "Тайный зал",
+    "editorial": "Редакция «Неоград-Вестника»",
+    "hospital": "Городская больница",
+    "sec_den": "Нора под старым дубом",
+    "sec_zarya": "Будка киномеханика «Зари»",
+    "sec_neon": "Старая гримёрка «Неона»",
+    "sec_basement": "Кошачий подвал",
+    "sec_shrine": "Святилище тринадцати лисиц"
+  }
+}

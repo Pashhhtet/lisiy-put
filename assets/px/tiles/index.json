@@ -1,0 +1,9 @@
+{
+  "tilesets": [
+    {
+      "name": "stub_16",
+      "tsj": "assets/px/tiles/stub_16.tsj",
+      "image": "assets/px/tiles/stub_16.png"
+    }
+  ]
+}

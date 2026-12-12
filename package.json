@@ -1,0 +1,82 @@
+{
+  "name": "lisiy-put",
+  "productName": "Лисий путь",
+  "version": "0.2.0",
+  "description": "Пиксельное сюжетное приключение про девушку-лисицу Алёну",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "electron .",
+    "web": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node tools/check-data.mjs",
+    "dist:mac": "node tools/build-mac.mjs",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "local.lisiy-put",
+    "productName": "Лисий путь",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "src/**/*",
+      "data/**/*",
+      "assets/**/*",
+      "electron/**/*",
+      "package.json",
+      "!assets/_raw/**",
+      "!assets/_old/**",
+      "!assets/_src/**"
+    ],
+    "mac": {
+      "category": "public.app-category.role-playing-games",
+      "identity": null,
+      "target": "dir",
+      "icon": "assets/icon.icns"
+    },
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Lisiy-put-Setup-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Pashhhtet",
+        "repo": "lisiy-put",
+        "releaseType": "release"
+      }
+    ],
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "Лисий путь",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Pashhhtet/lisiy-put.git"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  }
+}

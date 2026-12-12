@@ -1,0 +1,61 @@
+{
+ "scale": 0.41,
+ "anims": {
+  "idle": {
+   "file": "idle.png",
+   "fw": 119,
+   "fh": 109,
+   "n": 4,
+   "ax": 71,
+   "ay": 108
+  },
+  "walk": {
+   "file": "walk.png",
+   "fw": 100,
+   "fh": 112,
+   "n": 6,
+   "ax": 56,
+   "ay": 111
+  },
+  "charge": {
+   "file": "charge.png",
+   "fw": 137,
+   "fh": 105,
+   "n": 4,
+   "ax": 69,
+   "ay": 104
+  },
+  "slam": {
+   "file": "slam.png",
+   "fw": 144,
+   "fh": 128,
+   "n": 4,
+   "ax": 73,
+   "ay": 127
+  },
+  "hurt": {
+   "file": "hurt.png",
+   "fw": 121,
+   "fh": 121,
+   "n": 2,
+   "ax": 43,
+   "ay": 120
+  },
+  "knockdown": {
+   "file": "knockdown.png",
+   "fw": 136,
+   "fh": 92,
+   "n": 2,
+   "ax": 69,
+   "ay": 91
+  },
+  "ko": {
+   "file": "ko.png",
+   "fw": 136,
+   "fh": 53,
+   "n": 2,
+   "ax": 69,
+   "ay": 52
+  }
+ }
+}

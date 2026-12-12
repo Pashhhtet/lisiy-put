@@ -1,0 +1,467 @@
+{
+  "alena": {
+    "name": "Алёна",
+    "color": "#ff8a3d",
+    "voice": 680,
+    "hair": "#e0783a",
+    "hairD": "#a84c22",
+    "hairL": "#f6a05a",
+    "skin": "#f8d6bc",
+    "eye": "#f2a41c",
+    "top": "#f4f2ee",
+    "topD": "#cfcac4",
+    "bottom": "#2a2226",
+    "feat": [
+      "fox",
+      "tail",
+      "long",
+      "ahoge",
+      "skirt",
+      "vest"
+    ],
+    "vest": "#2a2226",
+    "tie": "#151012",
+    "sock": "#2a2226"
+  },
+  "mom": {
+    "name": "Мама",
+    "color": "#e8865a",
+    "voice": 560,
+    "hair": "#cf5e2c",
+    "hairD": "#9a4020",
+    "hairL": "#ee8a50",
+    "skin": "#f6d3b8",
+    "eye": "#c98a1c",
+    "top": "#8a6a9e",
+    "bottom": "#6a4e7c",
+    "feat": [
+      "fox",
+      "tail",
+      "bun",
+      "apron",
+      "old"
+    ]
+  },
+  "mia": {
+    "name": "Даша",
+    "color": "#e8d49a",
+    "voice": 760,
+    "hair": "#e8dcbc",
+    "hairD": "#bba982",
+    "hairL": "#fff8e4",
+    "skin": "#f6d0b4",
+    "eye": "#7a7466",
+    "top": "#5e6a44",
+    "bottom": "#4a5a7a",
+    "feat": [
+      "jacket",
+      "bob"
+    ],
+    "topD": "#454f30",
+    "inner": "#cbbd9e"
+  },
+  "kai": {
+    "name": "Кай",
+    "color": "#5ad07a",
+    "voice": 420,
+    "hair": "#211c22",
+    "hairD": "#100c10",
+    "hairL": "#3e3640",
+    "skin": "#eec4a0",
+    "eye": "#4cc46a",
+    "top": "#3f5a36",
+    "bottom": "#2a2e3a",
+    "feat": [
+      "jacket"
+    ],
+    "topD": "#2c4026",
+    "inner": "#bcbcb8"
+  },
+  "cap": {
+    "name": "Капитан Крейн",
+    "color": "#e0303e",
+    "voice": 330,
+    "hair": "#eeeef4",
+    "hairD": "#b4b6c8",
+    "hairL": "#ffffff",
+    "skin": "#f2d2b8",
+    "eye": "#7f93b0",
+    "top": "#7e1c26",
+    "topD": "#561019",
+    "bottom": "#1c1618",
+    "capC": "#7e1c26",
+    "gold": "#c9a23a",
+    "feat": [
+      "cap",
+      "uniform"
+    ]
+  },
+  "efim": {
+    "name": "Дед Ефим",
+    "color": "#c9b88a",
+    "voice": 380,
+    "hair": "#d8d8d8",
+    "hairD": "#a8a8a8",
+    "skin": "#eec8a8",
+    "eye": "#5a7a9a",
+    "top": "#5a7a5a",
+    "bottom": "#4a4a5a",
+    "feat": [
+      "beard",
+      "strawhat",
+      "old"
+    ]
+  },
+  "hood": {
+    "name": "???",
+    "color": "#9aa0aa",
+    "voice": 300,
+    "hair": "#55585f",
+    "top": "#6a6d75",
+    "bottom": "#2b2b33",
+    "feat": [
+      "hood"
+    ]
+  },
+  "barista": {
+    "name": "Бариста Лео",
+    "color": "#e8b45a",
+    "voice": 600,
+    "hair": "#7a4a2a",
+    "skin": "#e8b896",
+    "eye": "#3a2a1a",
+    "top": "#f4efe6",
+    "bottom": "#3a2a24",
+    "feat": [
+      "apron"
+    ]
+  },
+  "cop": {
+    "name": "Патрульный",
+    "color": "#6a8ac8",
+    "voice": 400,
+    "hair": "#3a2a1a",
+    "skin": "#eec4a2",
+    "eye": "#3a3a4a",
+    "top": "#2a3a5a",
+    "bottom": "#1c2438",
+    "capC": "#1c2438",
+    "gold": "#c9c9d0",
+    "feat": [
+      "cap",
+      "uniform"
+    ]
+  },
+  "nina": {
+    "name": "Бабушка Нина",
+    "color": "#d8a0c0",
+    "voice": 520,
+    "hair": "#e0dde8",
+    "skin": "#f2d0b8",
+    "eye": "#6a5a8a",
+    "top": "#a85a7a",
+    "bottom": "#5a3a5a",
+    "feat": [
+      "bun",
+      "old",
+      "skirt",
+      "rosy"
+    ]
+  },
+  "kid": {
+    "name": "Мальчик Тимка",
+    "color": "#7ac8ff",
+    "voice": 900,
+    "hair": "#e8c45a",
+    "skin": "#f8d6bc",
+    "eye": "#3f8ad0",
+    "top": "#3f8ad0",
+    "bottom": "#e8a030",
+    "feat": [
+      "rosy"
+    ]
+  },
+  "guest": {
+    "name": "Гость",
+    "color": "#c0b0d8",
+    "voice": 560,
+    "hair": "#3a2a3a",
+    "skin": "#f0c8a8",
+    "eye": "#3a2a3a",
+    "top": "#4a6a9a",
+    "bottom": "#2a2a3a",
+    "feat": [],
+    "sprite": "dancer1"
+  },
+  "guest2": {
+    "name": "Гостья",
+    "color": "#ffa0c8",
+    "voice": 740,
+    "hair": "#e8d07a",
+    "skin": "#f8d6bc",
+    "eye": "#4a8ac8",
+    "top": "#e2406a",
+    "bottom": "#2a2a3a",
+    "feat": [
+      "long",
+      "dress"
+    ]
+  },
+  "dancer1": {
+    "name": "Танцор",
+    "color": "#4fd8ff",
+    "voice": 500,
+    "hair": "#4fd8ff",
+    "skin": "#e8b896",
+    "eye": "#2a2a3a",
+    "top": "#1c1c28",
+    "bottom": "#3a3a6a",
+    "feat": []
+  },
+  "dancer2": {
+    "name": "Танцовщица",
+    "color": "#ff4fa8",
+    "voice": 800,
+    "hair": "#2a1a2a",
+    "skin": "#c8946e",
+    "eye": "#2a1a1a",
+    "top": "#ff4fa8",
+    "bottom": "#1c1c28",
+    "feat": [
+      "long",
+      "dress"
+    ]
+  },
+  "dancer3": {
+    "name": "Студентка",
+    "color": "#ffd84f",
+    "voice": 780,
+    "hair": "#c84a3a",
+    "skin": "#f8d6bc",
+    "eye": "#3a7a4a",
+    "top": "#ffd84f",
+    "bottom": "#2a3a6a",
+    "feat": [
+      "pony",
+      "skirt"
+    ]
+  },
+  "dj": {
+    "name": "DJ Луна",
+    "color": "#9b5cff",
+    "voice": 640,
+    "hair": "#9b5cff",
+    "skin": "#e8c0a0",
+    "eye": "#ff4fa8",
+    "top": "#1c1a2a",
+    "bottom": "#1c1a2a",
+    "feat": [
+      "long"
+    ]
+  },
+  "bartender": {
+    "name": "Бармен",
+    "color": "#c87aa0",
+    "voice": 360,
+    "hair": "#1a1a1a",
+    "skin": "#d8a882",
+    "eye": "#2a1a1a",
+    "top": "#1c1c22",
+    "bottom": "#1c1c22",
+    "feat": [
+      "beard"
+    ]
+  },
+  "sova": {
+    "name": "Сова",
+    "color": "#9aa7c8",
+    "voice": 560
+  },
+  "moneta": {
+    "name": "Гриша «Монета»",
+    "color": "#c9a46a",
+    "voice": 400
+  },
+  "dubov": {
+    "name": "Сержант Дубов",
+    "color": "#7a8aa0",
+    "voice": 300
+  },
+  "lanskaya": {
+    "name": "Лейтенант Ланская",
+    "color": "#6a8ad8",
+    "voice": 620
+  },
+  "thug": {
+    "name": "Громила в шапке",
+    "color": "#c05050",
+    "voice": 330
+  },
+  "knife": {
+    "name": "Парень в кепке",
+    "color": "#6a9a5a",
+    "voice": 380
+  },
+  "riot": {
+    "name": "Сержант Глыба",
+    "color": "#7a8aa8",
+    "voice": 220
+  },
+  "copbat": {
+    "name": "Дубинщик",
+    "color": "#6a8ac8",
+    "voice": 380
+  },
+  "zoya": {
+    "name": "Зоя Павловна",
+    "color": "#c89a78",
+    "voice": 510,
+    "hair": "#b8b4c0",
+    "skin": "#eccab2",
+    "top": "#5e4658",
+    "bottom": "#342838",
+    "feat": [
+      "bun",
+      "old"
+    ]
+  },
+  "arseny": {
+    "name": "Арсений",
+    "color": "#88b4c8",
+    "voice": 460,
+    "hair": "#3c322c",
+    "skin": "#eac2a4",
+    "top": "#344c5c",
+    "bottom": "#222632",
+    "feat": [
+      "jacket"
+    ]
+  },
+  "rimma": {
+    "name": "Римма",
+    "color": "#d86478",
+    "voice": 650,
+    "hair": "#2a1822",
+    "skin": "#ecd0be",
+    "top": "#6e2636",
+    "bottom": "#241c28",
+    "feat": [
+      "bob"
+    ]
+  },
+  "gleb": {
+    "name": "Глеб Иванович",
+    "color": "#b8a882",
+    "voice": 360,
+    "hair": "#c8c6cc",
+    "skin": "#e6c2a8",
+    "top": "#4c4236",
+    "bottom": "#2a2624",
+    "feat": [
+      "old"
+    ]
+  },
+  "luka": {
+    "name": "Дед Лука",
+    "color": "#9ab894",
+    "voice": 340,
+    "hair": "#d2d0c8",
+    "skin": "#dec0a4",
+    "top": "#3e4e42",
+    "bottom": "#282c2a",
+    "feat": [
+      "beard",
+      "old"
+    ]
+  },
+  "pimen": {
+    "name": "Отец Пимен",
+    "color": "#a89cc0",
+    "voice": 310,
+    "hair": "#5a5660",
+    "skin": "#e2c0a8",
+    "top": "#221e2a",
+    "bottom": "#181520",
+    "feat": [
+      "beard"
+    ]
+  },
+  "vera": {
+    "name": "Вера",
+    "color": "#b8d0f0",
+    "voice": 840,
+    "hair": "#c8d4e8",
+    "skin": "#e8eef8",
+    "top": "#687894",
+    "bottom": "#424c64",
+    "feat": [
+      "fox"
+    ]
+  },
+  "murka": {
+    "name": "Кошка Мурка",
+    "color": "#e8b85c",
+    "voice": 920,
+    "hair": "#26202e",
+    "top": "#26202e"
+  },
+  "cultist_a": {
+    "name": "Человек в маске",
+    "color": "#b84452",
+    "voice": 290,
+    "hair": "#1c1622",
+    "skin": "#eae0d4",
+    "top": "#2a1c26",
+    "bottom": "#181218",
+    "feat": [
+      "hood",
+      "fox"
+    ]
+  },
+  "whisper": {
+    "name": "Голос за спиной",
+    "color": "#d85264",
+    "voice": 260,
+    "hair": "#18121e",
+    "top": "#18121e",
+    "feat": [
+      "hood"
+    ]
+  },
+  "editor": {
+    "name": "Эдуард Павлович",
+    "color": "#b8a8c8",
+    "voice": 300,
+    "hair": "#4a3a2a",
+    "skin": "#e6c2a8",
+    "top": "#2a2a2a",
+    "bottom": "#2a2624"
+  },
+  "lev": {
+    "name": "Лёва-фотограф",
+    "color": "#a8c8b8",
+    "voice": 420,
+    "hair": "#5a3a24",
+    "skin": "#e6c2a8",
+    "top": "#2a2a3a",
+    "bottom": "#2a2624"
+  },
+  "nurse": {
+    "name": "Медсестра Тоня",
+    "color": "#c8e8d8",
+    "voice": 520,
+    "hair": "#c8a878",
+    "skin": "#f0d0b8",
+    "top": "#8ac8b8",
+    "bottom": "#8ac8b8"
+  },
+  "severin": {
+    "name": "Северин",
+    "color": "#e8c870",
+    "voice": 260,
+    "hair": "#d8d8dc",
+    "skin": "#e8d0c0",
+    "top": "#1a1a1e",
+    "bottom": "#1a1a1e"
+  }
+}

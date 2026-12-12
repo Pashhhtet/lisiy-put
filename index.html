@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Лисий путь</title>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#140f1c">
+<meta name="claude:search" content="Пиксельная сюжетная игра-приключение с видом сверху в духе визуальной новеллы. Девушка-лисица Алёна уезжает из деревни в ночной дождливый город, говорит с жителями, выбирает реплики, собирает вещи и улики в дневник. Сочная пиксельная графика, портреты героев с эмоциями, свет и частицы, сохранения в слотах.">
+<link rel="preload" href="assets/fonts/PixelifySans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/JetBrainsMono-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/JetBrainsMono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="game">
+    <canvas id="cv" width="320" height="180"></canvas>
+
+    <div id="hud" hidden>
+      <div id="quest"><small id="qc"></small><b id="qt"></b><ul id="qs"></ul></div>
+      <div id="hudbtns">
+        <button id="bInv" type="button" title="Сумка (I)">Сумка</button>
+        <button id="bJournal" type="button" title="Дневник (C)">Дневник</button>
+        <button id="bPause" type="button" title="Меню (Esc)">Меню</button>
+      </div>
+      <div id="saved">Сохранено</div>
+    </div>
+    <div id="prompt" aria-hidden="true"><span>E</span></div>
+    <div id="toast" role="status"></div>
+
+    <div id="dlg" hidden>
+      <div id="por" aria-hidden="true"></div>
+      <div class="box"><div id="who"></div><div id="txt"></div><div id="opts"></div><div id="more" hidden>▼</div></div>
+    </div>
+
+    <div id="title" class="screen" hidden>
+      <div class="tcard">
+        <p class="kicker">Пиксельная новелла</p>
+        <h1 id="ttl">Лисий путь</h1>
+        <p id="tsub"></p>
+        <div class="tbtns">
+          <button data-k="continue" hidden>Продолжить<small></small></button>
+          <button data-k="new">Новая игра</button>
+          <button data-k="load" hidden>Загрузить</button>
+          <button data-k="settings" class="ghost">Настройки</button>
+        </div>
+        <p id="saveinfo"></p>
+      </div>
+    </div>
+    <div id="panel" class="screen" hidden></div>
+    <div id="loading">Загрузка…</div>
+  </div>
+  <div id="pad">
+    <div id="stick"><div id="knob"></div></div>
+    <div id="abtns"><button id="bV" type="button" aria-label="Лисье чутьё">Чутьё</button><button id="bA" type="button" aria-label="Действие">A</button></div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
