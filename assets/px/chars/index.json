@@ -1,4014 +1,4014 @@
 {
- "moneta": {
-  "file": "moneta.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
-  },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "mia": {
-  "file": "mia.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
-  },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "gleb": {
-  "file": "gleb.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
-  },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "cap": {
-  "file": "cap.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
-  },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "alena": {
-  "file": "alena.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
-  },
-  "anims": {
-   "idle": {
-    "dirs": {
-     "down": [
-      [
-       1,
-       5
-      ]
-     ],
-     "up": [
-      [
-       1,
-       6
-      ]
-     ],
-     "right": [
-      [
-       1,
-       7
-      ]
-     ],
-     "left": [
-      [
-       1,
-       8
-      ]
-     ],
-     "down-right": [
-      [
-       1,
-       9
-      ]
-     ],
-     "down-left": [
-      [
-       1,
-       10
-      ]
-     ],
-     "up-right": [
-      [
-       1,
-       11
-      ]
-     ],
-     "up-left": [
-      [
-       1,
-       12
-      ]
-     ]
+  "moneta": {
+    "file": "moneta.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
     },
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "dirs": {
-     "down": [
-      [
-       0,
-       5
-      ],
-      [
-       1,
-       5
-      ],
-      [
-       2,
-       5
-      ],
-      [
-       3,
-       5
-      ]
-     ],
-     "up": [
-      [
-       0,
-       6
-      ],
-      [
-       1,
-       6
-      ],
-      [
-       2,
-       6
-      ],
-      [
-       3,
-       6
-      ]
-     ],
-     "right": [
-      [
-       0,
-       7
-      ],
-      [
-       1,
-       7
-      ],
-      [
-       2,
-       7
-      ],
-      [
-       3,
-       7
-      ]
-     ],
-     "left": [
-      [
-       0,
-       8
-      ],
-      [
-       1,
-       8
-      ],
-      [
-       2,
-       8
-      ],
-      [
-       3,
-       8
-      ]
-     ],
-     "down-right": [
-      [
-       0,
-       9
-      ],
-      [
-       1,
-       9
-      ],
-      [
-       2,
-       9
-      ],
-      [
-       3,
-       9
-      ]
-     ],
-     "down-left": [
-      [
-       0,
-       10
-      ],
-      [
-       1,
-       10
-      ],
-      [
-       2,
-       10
-      ],
-      [
-       3,
-       10
-      ]
-     ],
-     "up-right": [
-      [
-       0,
-       11
-      ],
-      [
-       1,
-       11
-      ],
-      [
-       2,
-       11
-      ],
-      [
-       3,
-       11
-      ]
-     ],
-     "up-left": [
-      [
-       0,
-       12
-      ],
-      [
-       1,
-       12
-      ],
-      [
-       2,
-       12
-      ],
-      [
-       3,
-       12
-      ]
-     ]
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
+  },
+  "mia": {
+    "file": "mia.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
     },
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "dirs": {
-     "down": [
-      [
-       0,
-       5
-      ],
-      [
-       1,
-       5
-      ],
-      [
-       2,
-       5
-      ],
-      [
-       3,
-       5
-      ]
-     ],
-     "up": [
-      [
-       0,
-       6
-      ],
-      [
-       1,
-       6
-      ],
-      [
-       2,
-       6
-      ],
-      [
-       3,
-       6
-      ]
-     ],
-     "right": [
-      [
-       0,
-       7
-      ],
-      [
-       1,
-       7
-      ],
-      [
-       2,
-       7
-      ],
-      [
-       3,
-       7
-      ]
-     ],
-     "left": [
-      [
-       0,
-       8
-      ],
-      [
-       1,
-       8
-      ],
-      [
-       2,
-       8
-      ],
-      [
-       3,
-       8
-      ]
-     ],
-     "down-right": [
-      [
-       0,
-       9
-      ],
-      [
-       1,
-       9
-      ],
-      [
-       2,
-       9
-      ],
-      [
-       3,
-       9
-      ]
-     ],
-     "down-left": [
-      [
-       0,
-       10
-      ],
-      [
-       1,
-       10
-      ],
-      [
-       2,
-       10
-      ],
-      [
-       3,
-       10
-      ]
-     ],
-     "up-right": [
-      [
-       0,
-       11
-      ],
-      [
-       1,
-       11
-      ],
-      [
-       2,
-       11
-      ],
-      [
-       3,
-       11
-      ]
-     ],
-     "up-left": [
-      [
-       0,
-       12
-      ],
-      [
-       1,
-       12
-      ],
-      [
-       2,
-       12
-      ],
-      [
-       3,
-       12
-      ]
-     ]
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
+  },
+  "gleb": {
+    "file": "gleb.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
     },
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "dirs": {
-     "down": [
-      [
-       1,
-       5
-      ]
-     ],
-     "up": [
-      [
-       1,
-       6
-      ]
-     ],
-     "right": [
-      [
-       1,
-       7
-      ]
-     ],
-     "left": [
-      [
-       1,
-       8
-      ]
-     ],
-     "down-right": [
-      [
-       1,
-       9
-      ]
-     ],
-     "down-left": [
-      [
-       1,
-       10
-      ]
-     ],
-     "up-right": [
-      [
-       1,
-       11
-      ]
-     ],
-     "up-left": [
-      [
-       1,
-       12
-      ]
-     ]
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
+  },
+  "cap": {
+    "file": "cap.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
     },
-    "fps": 2,
-    "loop": true
-   }
-  }
- },
- "mom": {
-  "file": "mom.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "zoya": {
-  "file": "zoya.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "alena": {
+    "file": "alena.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "dirs": {
+          "down": [
+            [
+              1,
+              5
+            ]
+          ],
+          "up": [
+            [
+              1,
+              6
+            ]
+          ],
+          "right": [
+            [
+              1,
+              7
+            ]
+          ],
+          "left": [
+            [
+              1,
+              8
+            ]
+          ],
+          "down-right": [
+            [
+              1,
+              9
+            ]
+          ],
+          "down-left": [
+            [
+              1,
+              10
+            ]
+          ],
+          "up-right": [
+            [
+              1,
+              11
+            ]
+          ],
+          "up-left": [
+            [
+              1,
+              12
+            ]
+          ]
+        },
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "dirs": {
+          "down": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "up": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "right": [
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "left": [
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              8
+            ]
+          ],
+          "down-right": [
+            [
+              0,
+              9
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              3,
+              9
+            ]
+          ],
+          "down-left": [
+            [
+              0,
+              10
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              3,
+              10
+            ]
+          ],
+          "up-right": [
+            [
+              0,
+              11
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              3,
+              11
+            ]
+          ],
+          "up-left": [
+            [
+              0,
+              12
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              3,
+              12
+            ]
+          ]
+        },
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "dirs": {
+          "down": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "up": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "right": [
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "left": [
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              8
+            ]
+          ],
+          "down-right": [
+            [
+              0,
+              9
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              3,
+              9
+            ]
+          ],
+          "down-left": [
+            [
+              0,
+              10
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              3,
+              10
+            ]
+          ],
+          "up-right": [
+            [
+              0,
+              11
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              3,
+              11
+            ]
+          ],
+          "up-left": [
+            [
+              0,
+              12
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              3,
+              12
+            ]
+          ]
+        },
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "dirs": {
+          "down": [
+            [
+              1,
+              5
+            ]
+          ],
+          "up": [
+            [
+              1,
+              6
+            ]
+          ],
+          "right": [
+            [
+              1,
+              7
+            ]
+          ],
+          "left": [
+            [
+              1,
+              8
+            ]
+          ],
+          "down-right": [
+            [
+              1,
+              9
+            ]
+          ],
+          "down-left": [
+            [
+              1,
+              10
+            ]
+          ],
+          "up-right": [
+            [
+              1,
+              11
+            ]
+          ],
+          "up-left": [
+            [
+              1,
+              12
+            ]
+          ]
+        },
+        "fps": 2,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "arseny": {
-  "file": "arseny.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "mom": {
+    "file": "mom.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "efim": {
-  "file": "efim.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "zoya": {
+    "file": "zoya.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "cultist_b": {
-  "file": "cultist_b.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "arseny": {
+    "file": "arseny.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "luka": {
-  "file": "luka.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "efim": {
+    "file": "efim.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "sova": {
-  "file": "sova.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "cultist_b": {
+    "file": "cultist_b.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "pimen": {
-  "file": "pimen.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "luka": {
+    "file": "luka.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "rimma": {
-  "file": "rimma.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "sova": {
+    "file": "sova.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "vera": {
-  "file": "vera.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "pimen": {
+    "file": "pimen.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "lanskaya": {
-  "file": "lanskaya.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "rimma": {
+    "file": "rimma.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "cultist_a": {
-  "file": "cultist_a.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "vera": {
+    "file": "vera.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "hood": {
-  "file": "hood.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "lanskaya": {
+    "file": "lanskaya.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "nina": {
-  "file": "nina.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "cultist_a": {
+    "file": "cultist_a.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "kid": {
-  "file": "kid.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "hood": {
+    "file": "hood.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "barista": {
-  "file": "barista.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "nina": {
+    "file": "nina.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "cop": {
-  "file": "cop.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "kid": {
+    "file": "kid.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "dj": {
-  "file": "dj.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "barista": {
+    "file": "barista.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "bartender": {
-  "file": "bartender.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "cop": {
+    "file": "cop.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "kai": {
-  "file": "kai.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "dj": {
+    "file": "dj.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "guest2": {
-  "file": "guest2.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "bartender": {
+    "file": "bartender.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "dancer1": {
-  "file": "dancer1.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "kai": {
+    "file": "kai.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "dancer3": {
-  "file": "dancer3.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "guest2": {
+    "file": "guest2.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "dancer2": {
-  "file": "dancer2.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "dancer1": {
+    "file": "dancer1.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "dubov": {
-  "file": "dubov.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "dancer3": {
+    "file": "dancer3.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "thug": {
-  "file": "thug.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "dancer2": {
+    "file": "dancer2.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "knife": {
-  "file": "knife.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "dubov": {
+    "file": "dubov.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "murka": {
-  "file": "murka.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "thug": {
+    "file": "thug.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "guest": {
-  "file": "dancer1.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "knife": {
+    "file": "knife.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "riot": {
-  "file": "cop.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "murka": {
+    "file": "murka.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "copbat": {
-  "file": "cop.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "guest": {
+    "file": "dancer1.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "editor": {
-  "file": "editor.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "riot": {
+    "file": "cop.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "lev": {
-  "file": "lev.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "copbat": {
+    "file": "cop.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "nurse": {
-  "file": "nurse.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "editor": {
+    "file": "editor.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
-  }
- },
- "severin": {
-  "file": "severin.png",
-  "fw": 48,
-  "fh": 64,
-  "anchorX": 24,
-  "footY": 63,
-  "scale": 2,
-  "rows": {
-   "down": 0,
-   "up": 1,
-   "right": 2,
-   "left": 3
+  "lev": {
+    "file": "lev.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   },
-  "anims": {
-   "idle": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "walk": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 8,
-    "loop": true
-   },
-   "run": {
-    "frames": [
-     2,
-     3,
-     4,
-     5
-    ],
-    "fps": 12,
-    "loop": true
-   },
-   "pick": {
-    "row": 4,
-    "frames": [
-     0,
-     1,
-     1,
-     0
-    ],
-    "fps": 5,
-    "loop": false
-   },
-   "scared": {
-    "row": 4,
-    "frames": [
-     2,
-     3,
-     2,
-     3
-    ],
-    "fps": 8,
-    "loop": false
-   },
-   "read": {
-    "row": 4,
-    "frames": [
-     4,
-     5
-    ],
-    "fps": 2,
-    "loop": true
-   },
-   "sit": {
-    "row": 4,
-    "frames": [
-     1
-    ],
-    "fps": 1,
-    "loop": true
-   },
-   "talk": {
-    "frames": [
-     0,
-     1
-    ],
-    "fps": 4,
-    "loop": true
-   }
+  "nurse": {
+    "file": "nurse.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
+  },
+  "severin": {
+    "file": "severin.png",
+    "fw": 48,
+    "fh": 64,
+    "anchorX": 24,
+    "footY": 63,
+    "scale": 2,
+    "rows": {
+      "down": 0,
+      "up": 1,
+      "right": 2,
+      "left": 3
+    },
+    "anims": {
+      "idle": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "run": {
+        "frames": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "fps": 12,
+        "loop": true
+      },
+      "pick": {
+        "row": 4,
+        "frames": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "fps": 5,
+        "loop": false
+      },
+      "scared": {
+        "row": 4,
+        "frames": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "fps": 8,
+        "loop": false
+      },
+      "read": {
+        "row": 4,
+        "frames": [
+          4,
+          5
+        ],
+        "fps": 2,
+        "loop": true
+      },
+      "sit": {
+        "row": 4,
+        "frames": [
+          1
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "talk": {
+        "frames": [
+          0,
+          1
+        ],
+        "fps": 4,
+        "loop": true
+      }
+    }
   }
- }
 }

@@ -134,7 +134,9 @@ function dust(x, y, n = 5, spread = 1) {
 }
 function floatText(x, y, t, col = '#fff') { B.texts.push({ x, y, t, col, life: 0.9 }); }
 function banner(t, sub) { B.banner = { t, sub, life: 3.2 }; }
-function hint(t) { B.hint = forInput(t); B.hintT = 5.5; }
+// подсказки уровней написаны под клавиши по умолчанию (Z/X/C) — подставляем те, что игрок назначил сам
+const keyText = (t) => String(t).replace(/\bZ(?=[\s\-—–!.,:)]|$)/g, labelOf('attack')).replace(/\bX(?=[\s\-—–!.,:)]|$)/g, labelOf('jump')).replace(/\bC(?=[\s\-—–!.,:)]|$)/g, labelOf('dodge'));
+function hint(t) { B.hint = forInput(keyText(t)); B.hintT = 5.5; }
 const sfx = (n, a) => hooks.sfx?.(n, a);
 
 // ---------- игрок ----------
