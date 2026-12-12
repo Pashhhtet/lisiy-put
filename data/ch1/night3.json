@@ -892,6 +892,25 @@
       "zoom": 1
     },
     {
+      "if": [
+        "has:letter",
+        "has:clue_dress_scrap",
+        "has:diary_mia",
+        "!has:ded_trap"
+      ],
+      "then": [
+        {
+          "give": "ded_trap"
+        },
+        {
+          "say": "alena",
+          "e": "cold",
+          "th": true,
+          "t": "Письмо, пустая клетка, дневник… Дашу забрали не ради неё самой. Ради меня. Это была приманка для лисы."
+        }
+      ]
+    },
+    {
       "set": "night3_done"
     },
     {

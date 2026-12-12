@@ -177,7 +177,10 @@ function drawBark(g, b, ox, oy) {
   const lines = b.lines || (b.lines = wrap(g, b.text, 110));
   const w = Math.ceil(Math.max(...lines.map((l) => g.measureText(l).width))) + 8, h = lines.length * 8 + 5;
   let x = Math.round(e.x + ox - w / 2), y = Math.round(e.y + oy - 44 - h + (1 - inA) * 3);
-  x = clamp(x, 2, W - w - 2); y = Math.max(2, y);
+  x = clamp(x, 2, W - w - 2);
+  // у верхнего края экрана пузырь залезал под цель задания и кнопки: тогда показываем его под персонажем
+  if (y < 30) y = Math.round(e.y + oy + 6);
+  y = clamp(y, 2, H - h - 4);
   g.globalAlpha = a * 0.94;
   const me = e.isPlayer;
   g.fillStyle = me ? '#2a1c30' : '#fff8ee';

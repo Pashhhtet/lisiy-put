@@ -40,9 +40,20 @@ export function initScreen() {
   matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`).addEventListener?.('change', fitCanvas);
 }
 
+// «Чёткий билинейный» вывод: сначала увеличиваем буфер в целое число раз без сглаживания (все пиксели одинаковые),
+// потом доводим до размера окна мягким масштабированием. Раньше дробный множитель делал пиксели разной ширины,
+// и спрайты выглядели «битыми» и дрожали при движении.
+let up = null, upK = 0;
 export function blit() {
-  dg.imageSmoothingEnabled = false;
-  dg.drawImage(buf, 0, 0, cv.width, cv.height);
+  const k = Math.max(1, Math.floor(Math.min(cv.width / buf.width, cv.height / buf.height)));
+  const exact = cv.width === buf.width * k && cv.height === buf.height * k;
+  if (exact) { dg.imageSmoothingEnabled = false; dg.drawImage(buf, 0, 0, cv.width, cv.height); return; }
+  if (!up || upK !== k) { up = document.createElement('canvas'); up.width = buf.width * k; up.height = buf.height * k; upK = k; }
+  const ug = up.getContext('2d');
+  ug.imageSmoothingEnabled = false;
+  ug.drawImage(buf, 0, 0, up.width, up.height);
+  dg.imageSmoothingEnabled = true; dg.imageSmoothingQuality = 'high';
+  dg.drawImage(up, 0, 0, cv.width, cv.height);
 }
 
 // На телефоне в портретной ориентации диалог переезжает под экран игры, чтобы не закрывать её.

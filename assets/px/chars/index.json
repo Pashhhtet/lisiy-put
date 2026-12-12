@@ -3375,7 +3375,7 @@
     }
   },
   "guest": {
-    "file": "dancer1.png",
+    "file": "guest.png",
     "fw": 48,
     "fh": 64,
     "anchorX": 24,
