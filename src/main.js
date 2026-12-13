@@ -1,6 +1,7 @@
 // Точка входа: загрузка контента и старт (boot), игровой цикл (loop), отладочный window.__lp.
 // Всё остальное — в модулях core/, story/, play/, ui/ (см. docs/ARCHITECTURE.md).
 import { loadJSON } from './engine/util.js';
+import { setGroundItems } from './world/tilemap.js';
 import { initInput } from './engine/input.js';
 import { sfx, setTracks, loadOverrides } from './engine/audio.js';
 import { Saves } from './engine/save.js';
@@ -28,7 +29,7 @@ async function boot() {
   try {
     D.game = await loadJSON('data/game.json');
     const [chars, items, quests, tracks] = await Promise.all(['characters', 'items', 'quests', 'music'].map((n) => loadJSON(`data/${n}.json`)));
-    setChars(chars); D.items = items; D.quests = quests; setTracks(tracks);
+    setChars(chars); D.items = items; setGroundItems(items); D.quests = quests; setTracks(tracks);
     try { D.recipes = await loadJSON('data/recipes.json'); } catch { D.recipes = { list: [], fails: [] }; }
     try { D.board = await loadJSON('data/board.json'); } catch { D.board = { cases: [] }; }
     try { D.docs = await loadJSON('data/ch1/docs.json'); } catch { D.docs = {}; }

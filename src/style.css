@@ -129,6 +129,8 @@ button:focus-visible{outline:2px solid var(--fox);outline-offset:2px}
 .jd blockquote{margin:.6em 0;padding:.8em 1em;background:#f2ead8;color:#3a2a20;line-height:1.5;font-style:italic;box-shadow:3px 3px 0 rgba(0,0,0,.35)}
 .j-hint{grid-column:1/-1;margin-top:.7em;padding:.55em .85em;background:rgba(255,138,61,.09);border:1px solid rgba(255,217,168,.26);border-left:3px solid var(--fox);border-radius:4px;font-size:.86em;line-height:1.45;color:#f3e6d6}
 .j-hint b{font-family:var(--logo);color:var(--fox);font-weight:700;margin-right:.4em}
+.j-hint.secret{background:rgba(160,120,255,.09);border-color:rgba(200,180,255,.26);border-left-color:#a888ff}
+.j-hint.secret b{color:#c4a8ff}
 .empty{color:var(--dim)}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:1em}
 .person{display:flex;gap:.8em;align-items:center;background:rgba(255,217,168,.05);padding:.6em;border:1px solid rgba(255,217,168,.2)}

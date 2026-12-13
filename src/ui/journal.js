@@ -71,6 +71,30 @@ export function alenaHint() {
   return '';
 }
 
+// ---------- подсказки про тайники ----------
+// Первый раз в дневнике на этой карте: намёк. Со второго раза: где именно и что для этого нужно.
+export function noteJournalOpen() { const k = 'jopen_' + S.scene; S.vars[k] = (S.vars[k] || 0) + 1; }
+function secretHint() {
+  const f = S.flags, has = (id) => S.inv.includes(id) || S.clues.includes(id);
+  const exact = (S.vars['jopen_' + S.scene] || 0) >= 2;
+  const H = {
+    village: !f.sec_den_seen && ['В детстве я искала в Логе тайную нору. Мама говорила «туда не лазь». Где в деревне самые старые корни?',
+      'Старый дуб посреди деревни. У его корней лисье чутьё (V) покажет следы, они уходят под землю.'],
+    city: !f.sec_zarya_seen && ['Кинотеатр «Заря» закрыт лет десять. Но к его служебной двери кто-то протоптал дорожку.',
+      has('lockpick') ? 'Служебная дверь «Зари» в переулке между домами. Отмычка у меня есть, чутьё (V) покажет царапины у замка.'
+        : 'Служебная дверь «Зари» в переулке между домами. Без ключа не открыть, но из шпильки и проволоки в сумке (I) выйдет отмычка.'],
+    party: !f.sec_neon_seen && ['В «Неоне» откуда-то тянет холодом, хотя все окна закрыты.',
+      'Зеркальная панель у бара слева. Чутьё (V) покажет на стекле отпечаток ладони.'],
+    mia_yard: !f.sec_basement_seen && ['Мурка всё время ныряет в подвальное окошко. Куда она ходит?',
+      f.got_film_roll ? 'Подвальное окошко во дворе. Мурка сыта и покажет дорогу, чутьё (V) подскажет, где окошко.'
+        : 'Подвальное окошко во дворе. Одна я туда не полезу, а Мурка проведёт, если её покормить: миска на кухне у Даши.'],
+    lowtown: !f.sec_shrine_seen && ['В Нижнем городе за какой-то решёткой мерцает тёплый свет. Как от свечей.',
+      'Ливневая решётка в тупике справа, чутьё (V). Внутри пригодятся оберег на ленте и все лисички, что найду по дороге.'],
+  };
+  const h = H[S.scene];
+  return h ? h[exact ? 1 : 0] : '';
+}
+
 export function renderJournal(linked) {
   const el = $('#panel');
   const tabs = [['quest', 'Задания'], ['item', 'Вещи'], ['clue', 'Улики'], ['board', 'Доска'], ['people', 'Люди']];
@@ -99,8 +123,9 @@ export function renderJournal(linked) {
       ${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}</div>`;
   }
   const thought = journalTab === 'board' ? '' : alenaHint();
+  const secret = journalTab === 'quest' ? secretHint() : '';
   el.innerHTML = `<div class="card journal"><div class="jh"><h2>Дневник Алёны</h2><button data-a="close" class="ghost small">Закрыть</button></div>
-    <div class="tabs">${tabs.map(([k, n]) => `<button data-a="tab" data-t="${k}" class="${k === journalTab ? 'on' : ''}">${n}${k === 'board' ? (boardReady() ? '<em></em>' : '') : k !== 'people' && k !== 'quest' && (k === 'item' ? S.inv : S.clues).some((id) => S.seen[id] === false) ? '<em></em>' : ''}</button>`).join('')}</div>${body}${thought ? `<div class="j-hint"><b>Мысль Алёны:</b>${esc(thought)}</div>` : ''}</div>`;
+    <div class="tabs">${tabs.map(([k, n]) => `<button data-a="tab" data-t="${k}" class="${k === journalTab ? 'on' : ''}">${n}${k === 'board' ? (boardReady() ? '<em></em>' : '') : k !== 'people' && k !== 'quest' && (k === 'item' ? S.inv : S.clues).some((id) => S.seen[id] === false) ? '<em></em>' : ''}</button>`).join('')}</div>${body}${thought ? `<div class="j-hint"><b>Мысль Алёны:</b>${esc(thought)}</div>` : ''}${secret ? `<div class="j-hint secret"><b>Лисье чутьё:</b>${esc(secret)}</div>` : ''}</div>`;
   el.querySelectorAll('canvas[data-icon]').forEach((c) => { const x = c.getContext('2d'); drawIcon(x, c.dataset.icon); });
   el.querySelectorAll('[data-por]').forEach((c) => renderPortrait(c, c.dataset.por, look(c.dataset.por, S), c.dataset.emo || ((S.rel[c.dataset.por] || 0) >= 2 ? 'happy' : 'calm')));
   updateHud();

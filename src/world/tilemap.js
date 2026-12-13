@@ -1,6 +1,7 @@
 // Отрисовка тайловой карты 16×16 (320×180, без сглаживания, строго целые пиксели):
 // слои ground → walls → пиксельная тень у стен → decor → Y-сортировка объектов и актёров → above → частицы и свет.
-import { W, H, T, R, oval } from '../engine/util.js';
+import { W, H, T, R, oval, mkc } from '../engine/util.js';
+import { drawIcon } from '../engine/sprites.js';
 import { cameraOffset } from '../core/camera.js';
 import { drawGid, findTileset, GID_MASK } from './tileset.js';
 import { buildCity, drawCity, drawCityShadows } from './city.js';
@@ -238,15 +239,20 @@ export function renderTilemap(g, m, cam, t, actors = [], state = null) {
     }
   }
 
-  // Мелкий пиксельный блик на неподобранных предметах (acts[].pick)
+  // Неподобранные предметы (acts[].pick): та же иконка, что в сумке, лежит на земле; рядом редкая искорка-подсказка
   for (const a of m.def.acts || []) {
     if (!a.pick || (state?.flags && state.flags['got_' + a.pick])) continue;
     if (a.if && !check(a.if, state)) continue;
     const px = Math.round((a.x + (a.w || 1) * 0.5) * T) + ox;
     const py = Math.round((a.y + (a.h || 1) * 0.5) * T) + oy;
-    const blink = (Math.floor(t * 3) % 2) === 0;
-    R(g, px - 2, py - 1, 4, 3, '#2a2038');
-    R(g, px - 1, py - 1, 2, 2, blink ? '#ffe29a' : '#d8a85a');
+    const img = groundIcon(D_ITEMS()?.[a.pick]?.icon || a.pick);
+    oval(g, px, py + 5, 6, 2, 'rgba(6,4,14,0.35)');                         // тень
+    g.drawImage(img, px - 9, py - 9, 18, 18);
+    const ph = (t * 0.7 + (a.x * 0.37 + a.y * 0.61)) % 2.4;                   // искорка раз в пару секунд
+    if (ph < 0.5) {
+      const k = ph < 0.25 ? ph / 0.25 : (0.5 - ph) / 0.25, sx = px + 5, sy = py - 7;
+      g.globalAlpha = k; R(g, sx, sy - 2, 1, 5, '#fff4c8'); R(g, sx - 2, sy, 5, 1, '#fff4c8'); R(g, sx, sy, 1, 1, '#ffffff'); g.globalAlpha = 1;
+    }
   }
 
   // Пиксельные тени под ногами актёров
@@ -301,4 +307,22 @@ export function renderTilemap(g, m, cam, t, actors = [], state = null) {
   for (const a of actors) {
     if (a.emote) drawPxEmote(g, a.emote, Math.round(a.x) + ox, Math.round(a.y) + oy - 32, t);
   }
+}
+
+// Иконки предметов для земли: иконка 32×32 с тёмным контуром, рисуется в 18×18 мира (кэш).
+const GROUND_ICONS = {};
+let ITEMS_REF = null;
+export function setGroundItems(items) { ITEMS_REF = items; }
+const D_ITEMS = () => ITEMS_REF;
+function groundIcon(key) {
+  if (GROUND_ICONS[key]) return GROUND_ICONS[key];
+  const [c, x] = mkc(36, 36);
+  const [ic, ix] = mkc(32, 32); drawIcon(ix, key);
+  x.drawImage(ic, 2, 2);
+  const id = x.getImageData(0, 0, 36, 36), d = id.data, A = (i, j) => i >= 0 && j >= 0 && i < 36 && j < 36 && d[(j * 36 + i) * 4 + 3] > 40;
+  const edge = [];
+  for (let j = 0; j < 36; j++) for (let i = 0; i < 36; i++) if (!A(i, j) && (A(i + 1, j) || A(i - 1, j) || A(i, j + 1) || A(i, j - 1))) edge.push((j * 36 + i) * 4);
+  for (const k of edge) { d[k] = 22; d[k + 1] = 16; d[k + 2] = 28; d[k + 3] = 255; }
+  x.putImageData(id, 0, 0);
+  return (GROUND_ICONS[key] = c);
 }

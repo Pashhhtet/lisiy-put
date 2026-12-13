@@ -1,6 +1,7 @@
 // Панели поверх игры: пауза, сохранение/загрузка, настройки, допрос, подтверждение, конец главы.
 // Дневник и сумка рисуются в ui/journal.js. Здесь же настройки (SET) и форматирование времени.
 import { esc } from '../engine/util.js';
+import { noteJournalOpen } from './journal.js';
 import { sfx, setVol, getVol } from '../engine/audio.js';
 import { Saves, SLOTS } from '../engine/save.js';
 import { look, drawIcon } from '../engine/sprites.js';
@@ -54,6 +55,7 @@ export async function openPanel(kind, arg) {
       <p class="sub keys">Ходить — стрелки · Действие — Z или Enter · Бег — X (держать) · Дневник — C · Лисье чутьё — V · Сумка — I · Меню — Esc</p>
       <button data-a="back" class="ghost">Назад</button></div>`;
   } else if (kind === 'journal') {
+    noteJournalOpen();
     renderJournal();
   } else if (kind === 'present') {
     const ids = [...S.clues, ...S.inv];
