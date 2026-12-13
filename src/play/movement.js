@@ -127,12 +127,20 @@ function animate(e, dt, steps) {
     }
   }
 }
+const doorAt = (tx, ty) => (G.map.def.doors || []).find((k) => tx >= k.x && tx < k.x + (k.w || 1) && ty >= k.y && ty < k.y + (k.h || 1));
+let lastFree = null; // последняя позиция игрока не на клетке двери
 function onTile() {
   const tx = Math.floor(P.x / T), ty = Math.floor((P.y - 2) / T);
-  const d = (G.map.def.doors || []).find((k) => tx >= k.x && tx < k.x + (k.w || 1) && ty >= k.y && ty < k.y + (k.h || 1));
-  if (!d || !check(d.if, S)) return;
-  if (d.run) runScript(d.run);
-  else runScript([{ go: d.to, x: d.tx, y: d.ty, dir: d.dir }]);
+  const d = doorAt(tx, ty);
+  if (!d || !check(d.if, S)) { lastFree = { x: P.x, y: P.y, map: G.map }; return; }
+  const back = lastFree && lastFree.map === G.map ? lastFree : null, map = G.map;
+  const p = d.run ? runScript(d.run) : runScript([{ go: d.to, x: d.tx, y: d.ty, dir: d.dir }]);
+  // дверь не пустила (заперто, нет ключа) — отступаем на шаг назад, а не стоим внутри стены над дверью
+  Promise.resolve(p).then(() => {
+    if (G.map !== map || !back) return;
+    const cx = Math.floor(P.x / T), cy = Math.floor((P.y - 2) / T);
+    if (doorAt(cx, cy) === d) { P.x = back.x; P.y = back.y; G.lastTile = tileKey(); }
+  });
 }
 export function snapCam() {
   snapCamera(G.cam, P.x, P.y, G.map.w, G.map.h);
