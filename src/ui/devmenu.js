@@ -32,6 +32,7 @@ function entries() {
 
 const STORY = [
   ['Пролог: утро дома', async () => { await go('home', 3, 3, 'left'); }],
+  ['Пролог: вечер и автобус', async () => { S.flags.got_bag = S.flags.got_pie = S.flags.got_letter = true; await go('village', 38, 14, 'right'); runScript('prologue_evening'); }],
   ['Приезд в Неоград', async () => { S.flags.got_bag = S.flags.got_pie = S.flags.got_letter = true; S.quest = 'bus'; await go('city', 3, 12, 'right'); }],
   ['Клуб «Неон»', async () => { S.flags.city_intro = true; S.quest = 'neon'; await go('party', 10, 11, 'up'); }],
   ['Ночь 2 — начало', async () => { await runScript('n2_start'); }],

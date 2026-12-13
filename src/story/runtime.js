@@ -30,6 +30,7 @@ const api = {
   go: (id, x, y, dir) => go(id, x, y, dir),
   npc: async (c) => {
     const n = G.map.npcs.find((k) => k.id === c.npc); if (!n) return;
+    if (c.at) { n.x = c.at[0] * T + 8; n.y = c.at[1] * T + 14; S.flags['hide_' + n.id] = false; }
     if (c.face) n.dir = c.face;
     if (c.emote) emote(n, c.emote);
     if (c.hide) S.flags['hide_' + n.id] = true;
