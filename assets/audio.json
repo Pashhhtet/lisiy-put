@@ -1,4 +1,18 @@
 {
   "sfx": {},
-  "music": {}
+  "music": {
+    "title": "assets/music/title.ogg",
+    "home": "assets/music/home.ogg",
+    "village": "assets/music/village.ogg",
+    "memory": "assets/music/memory.ogg",
+    "city": "assets/music/city.ogg",
+    "party": "assets/music/party.ogg",
+    "chase": "assets/music/chase.ogg",
+    "boss": "assets/music/boss.ogg",
+    "night2": "assets/music/night2.ogg",
+    "night3": "assets/music/night3.ogg",
+    "tension": "assets/music/tension.ogg",
+    "sanctum": "assets/music/sanctum.ogg",
+    "end": "assets/music/end.ogg"
+  }
 }

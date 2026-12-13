@@ -26,7 +26,6 @@ export function initAudio() {
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     applyVol();
     for (const [k, p] of Object.entries(OVR.sfx || {})) loadBuf('sfx:' + k, p);
-    for (const [k, p] of Object.entries(OVR.music || {})) loadBuf('mus:' + k, p);
     if (pendingMusic) { const m = pendingMusic; pendingMusic = null; music(m); }
     if (pendingAmb) { const a = pendingAmb; pendingAmb = null; ambience(a); }
   } catch { AC = null; }
@@ -37,6 +36,7 @@ async function loadBuf(key, p) {
 export function getVol() { return { ...vol }; }
 export function setVol(o) { Object.assign(vol, o); applyVol(); }
 function applyVol() {
+  if (bufSrc && !bufSrc._fade) { try { bufSrc.volume = musVolume(); } catch {} }
   if (!AC) return;
   master.gain.value = vol.muted ? 0 : 1;
   musG.gain.value = vol.music * 0.9;
@@ -153,6 +153,21 @@ function compile(tr) {
     voices: (tr.voices || []).map((v) => ({ ...v, seq: String(v.notes || '').trim().split(/\s+/) }))
   };
 }
+// файл музыки один раз читаем в Blob: blob:-адрес надёжно играет по кругу при любом протоколе страницы
+const musURLs = {};
+function musicURL(p) {
+  return musURLs[p] ||= fetch(p).then((r) => r.blob()).then((b) => URL.createObjectURL(b)).catch(() => p);
+}
+// громкость файловой музыки (HTMLAudio не проходит через узлы WebAudio)
+const musVolume = () => (vol.muted ? 0 : Math.min(1, vol.music * 0.9));
+function fadeEl(el, to, sec, done) {
+  clearInterval(el._fade); const from = el.volume, t0 = performance.now();
+  el._fade = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / (sec * 1000));
+    try { el.volume = from + (to - from) * k; } catch {}
+    if (k >= 1) { clearInterval(el._fade); el._fade = null; done && done(); }
+  }, 40);
+}
 export function music(name) {
   if (!AC) { pendingMusic = name; return; }
   if (cur && cur.name === name) return;
@@ -161,11 +176,21 @@ export function music(name) {
   old.gain.setTargetAtTime(0.0001, AC.currentTime, 0.4);
   setTimeout(() => { try { old.disconnect(); } catch {} }, 2000);
   musG = g;
-  if (bufSrc) { try { bufSrc.stop(); } catch {} bufSrc = null; }
+  if (bufSrc) { const el = bufSrc; bufSrc = null; fadeEl(el, 0, 1.2, () => { try { el.pause(); el.removeAttribute('src'); el.load(); } catch {} }); }
   clearInterval(timer); timer = null;
   cur = null;
   if (!name) return;
-  if (buffers['mus:' + name]) { bufSrc = playBuf('mus:' + name, musG, true); cur = { name }; return; }
+  // настоящий трек: потоковое проигрывание (не держим 200 МБ PCM в памяти), петля уже бесшовная в самом файле
+  if (OVR.music && OVR.music[name]) {
+    const el = new Audio(); el.loop = true; el.preload = 'auto'; el.volume = 0;
+    bufSrc = el; cur = { name };
+    musicURL(OVR.music[name]).then((u) => {
+      if (bufSrc !== el) return;
+      el.src = u; el.play().catch(() => {});
+      fadeEl(el, musVolume(), 1.2);
+    });
+    return;
+  }
   const tr = TRACKS[name]; if (!tr) return;
   cur = { name, ...compile(tr) };
   step = 0; nextT = AC.currentTime + 0.1;
