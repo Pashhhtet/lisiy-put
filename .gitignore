@@ -11,3 +11,4 @@ assets/_raw/
 assets/_old/
 _to_delete/
 *.tgz
+.rt.mjs
