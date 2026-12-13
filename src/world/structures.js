@@ -21,12 +21,12 @@ function rng(seed) {
 
 /** Рисует дом на холсте ×2. cells: w×h; roofRows; doors — номера столбцов двери; kind 'r'|'b'. */
 function paintHouse(w, h, roofRows, doors, kind, seed) {
-  const S = 32, PAD = 6, CW = w * S + PAD * 2, CH = h * S + 4;
+  const S = 32, PAD = 6, LIFT = 24, B = h * S + LIFT, CW = w * S + PAD * 2, CH = B + 4;   // LIFT: стена выше клеток карты, чтобы дверь была выше героев
   const [cv, g] = mkc(CW, CH);
   const rnd = rng(seed);
   const R = (x, y, ww, hh, c) => { g.fillStyle = c; g.fillRect(x, y, ww, hh); };
   const roofH = roofRows * S + 4;                 // крыша нависает над стеной
-  const wallY = roofRows * S - 2, wallH = h * S - wallY;
+  const wallY = roofRows * S - 2, wallH = B - wallY;
   const X0 = PAD, X1 = PAD + w * S;
   // ---- стена: штукатурка, брус по углам, фундамент ----
   R(X0, wallY, w * S, wallH, '#d6c39c');
@@ -37,42 +37,43 @@ function paintHouse(w, h, roofRows, doors, kind, seed) {
   R(X0, wallY, w * S, 2, '#e8dabc');
   R(X0, wallY, 5, wallH, '#6a4630'); R(X0 + 1, wallY, 1, wallH, '#8e6444');
   R(X1 - 5, wallY, 5, wallH, '#5a3a26'); R(X1 - 4, wallY, 1, wallH, '#7a5234');
-  R(X0, h * S - 10, w * S, 10, '#6c6672');                  // фундамент из камня
-  for (let x = X0, k = 0; x < X1; k++) { const bw = 8 + Math.floor(rnd() * 6); R(x, h * S - 10, bw - 1, 4, k % 2 ? '#8a8492' : '#7c7686'); R(x + 3, h * S - 5, bw - 1, 4, k % 2 ? '#7c7686' : '#8a8492'); R(x, h * S - 10, bw - 1, 1, '#a6a0ae'); x += bw; }
-  R(X0, h * S - 1, w * S, 1, '#3e3a44');
+  R(X0, B - 10, w * S, 10, '#6c6672');                  // фундамент из камня
+  for (let x = X0, k = 0; x < X1; k++) { const bw = 8 + Math.floor(rnd() * 6); R(x, B - 10, bw - 1, 4, k % 2 ? '#8a8492' : '#7c7686'); R(x + 3, B - 5, bw - 1, 4, k % 2 ? '#7c7686' : '#8a8492'); R(x, B - 10, bw - 1, 1, '#a6a0ae'); x += bw; }
+  R(X0, B - 1, w * S, 1, '#3e3a44');
   // ---- окна и дверь в нижнем ряду стены ----
-  const wy = Math.max(wallY + 10, h * S - S - 6);
+  const wy = Math.max(wallY + 12, B - 10 - 74 + 12);
   for (let c = 0; c < w; c++) {
     const cx = X0 + c * S + S / 2;
     if (doors.includes(c)) {
-      const dw = 20, dh = 28, dx = cx - dw / 2, dy = h * S - 10 - dh + 2;
+      const dw = 34, dh = 74, dx = cx - dw / 2, dy = B - 10 - dh + 2;
       R(dx - 3, dy - 3, dw + 6, dh + 3, '#3a2418');                     // наличник
       R(dx, dy, dw, dh, '#7a4e2e');
-      for (let p = 0; p < dw; p += 5) R(dx + p, dy, 1, dh, '#5e3a22');
+      for (let p = 0; p < dw; p += 6) R(dx + p, dy, 1, dh, '#5e3a22');
+      R(dx + 6, dy + 8, dw - 12, 14, '#3a2418'); R(dx + 7, dy + 9, dw - 14, 12, '#e8c070'); R(dx + dw / 2 - 1, dy + 9, 2, 12, '#3a2418');   // окошко в двери
       R(dx + 1, dy, 1, dh, '#9a6a42');
-      R(dx + 2, dy + 6, dw - 4, 1, '#5e3a22'); R(dx + 2, dy + dh - 9, dw - 4, 1, '#5e3a22');
-      R(dx + dw - 5, dy + dh / 2, 2, 2, '#f0c860');
+      R(dx + 2, dy + 28, dw - 4, 1, '#5e3a22'); R(dx + 2, dy + dh - 12, dw - 4, 1, '#5e3a22');
+      R(dx + dw - 7, dy + dh / 2 + 4, 3, 3, '#f0c860');
       const kc = ROOFS[kind];
       R(dx - 6, dy - 8, dw + 12, 5, kc[2]); R(dx - 6, dy - 8, dw + 12, 1, kc[4]); R(dx - 5, dy - 3, dw + 10, 2, 'rgba(20,10,10,.45)');  // козырёк
-      R(dx - 4, h * S - 4, dw + 8, 4, '#9a94a2'); R(dx - 4, h * S - 4, dw + 8, 1, '#c2bcc8');   // ступенька
+      R(dx - 4, B - 4, dw + 8, 4, '#9a94a2'); R(dx - 4, B - 4, dw + 8, 1, '#c2bcc8');   // ступенька
       continue;
     }
-    if (w >= 3 && (c === 0 || c === w - 1) && w > 3) continue;            // углы без окон у широких домов
-    if (doors.length && doors.some((d) => Math.abs(d - c) === 1) && w <= 4) continue;
-    const ww = 16, wh = 14, x = cx - ww / 2, y = wy;
+    if (doors.some((d) => Math.abs(d - c) === 1)) continue;              // рядом с широкой дверью окна не помещаются
+    const ww = 20, wh = 26, y = wy;
+    const x = cx - ww / 2 + (c === 0 ? 4 : c === w - 1 ? -4 : 0);          // у углов окно чуть внутрь, мимо бруса
     const sh = SHUTTER[kind];
-    R(x - 6, y - 1, 5, wh + 2, sh[1]); R(x - 6, y - 1, 1, wh + 2, sh[2]); R(x - 2, y - 1, 1, wh + 2, sh[0]);
-    R(x + ww + 1, y - 1, 5, wh + 2, sh[1]); R(x + ww + 1, y - 1, 1, wh + 2, sh[2]); R(x + ww + 5, y - 1, 1, wh + 2, sh[0]);
-    for (let k = 2; k < wh; k += 4) { R(x - 5, y + k, 3, 1, sh[0]); R(x + ww + 2, y + k, 3, 1, sh[0]); }
+    R(x - 5, y - 1, 4, wh + 2, sh[1]); R(x - 5, y - 1, 1, wh + 2, sh[2]); R(x - 2, y - 1, 1, wh + 2, sh[0]);
+    R(x + ww + 1, y - 1, 4, wh + 2, sh[1]); R(x + ww + 1, y - 1, 1, wh + 2, sh[2]); R(x + ww + 4, y - 1, 1, wh + 2, sh[0]);
+    for (let k = 2; k < wh; k += 4) { R(x - 4, y + k, 2, 1, sh[0]); R(x + ww + 2, y + k, 2, 1, sh[0]); }
     R(x - 1, y - 2, ww + 2, wh + 3, '#3a2418');                          // рама
     R(x, y, ww, wh, '#4f7d9c');
     R(x, y, ww, 2, '#2e4e66');                                            // тень от рамы сверху
-    for (let k = 0; k < 6; k++) R(x + 2 + k, y + wh - 3 - k, 2, 1, '#a8d4e8');   // блик
+    for (let k = 0; k < 8; k++) R(x + 2 + k, y + wh - 3 - k, 2, 1, '#a8d4e8');   // блик
     R(x + ww / 2 - 1, y, 2, wh, '#3a2418'); R(x, y + wh / 2 - 1, ww, 2, '#3a2418');
     R(x - 3, y + wh + 1, ww + 6, 3, '#b48a5a'); R(x - 3, y + wh + 1, ww + 6, 1, '#d4aa78'); // подоконник
     if (rnd() < 0.55) {                                                   // ящик с эустомами
       R(x - 1, y + wh + 4, ww + 2, 5, '#6a4630'); R(x - 1, y + wh + 4, ww + 2, 1, '#8e6444');
-      for (let k = 0; k < 5; k++) { const fx = x + 1 + k * 3; R(fx, y + wh + 1, 2, 3, '#4d7d3f'); R(fx, y + wh, 2, 2, ['#f4f0ff', '#b69ae8', '#ee9cc0'][k % 3]); }
+      for (let k = 0; k < 6; k++) { const fx = x + 1 + k * 3; R(fx, y + wh + 1, 2, 3, '#4d7d3f'); R(fx, y + wh, 2, 2, ['#f4f0ff', '#b69ae8', '#ee9cc0'][k % 3]); }
     }
   }
   // тень под карнизом
@@ -107,7 +108,7 @@ function paintHouse(w, h, roofRows, doors, kind, seed) {
   for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) if (!a(x, y) && (a(x + 1, y) || a(x - 1, y) || a(x, y + 1) || a(x, y - 1))) edge.push((y * CW + x) * 4);
   for (const i of edge) { d[i] = 26; d[i + 1] = 18; d[i + 2] = 22; d[i + 3] = 255; }
   g.putImageData(id, 0, 0);
-  return { cv, pad: PAD / 2 };
+  return { cv, pad: PAD / 2, lift: LIFT / 2 };
 }
 
 /** Один раз на карту: дома, мосты, края травы. tileId(gid) → id тайла stub_16 или -1. */
@@ -149,7 +150,7 @@ export function buildStructures(m, tileId) {
       if (wallId[k] >= 0) res.wallSkip.add(k);
     }
     const house = { x: x0 * T, y: y0 * T, w, h, roofRows, doors, kind, img: null };
-    if (canDoc) { const p = paintHouse(w, h, roofRows, doors, kind, x0 * 131 + y0 * 977); house.img = p.cv; house.pad = p.pad; }
+    if (canDoc) { const p = paintHouse(w, h, roofRows, doors, kind, x0 * 131 + y0 * 977); house.img = p.cv; house.pad = p.pad; house.lift = p.lift; }
     res.houses.push(house);
   }
   // мосты: перила по верхнему и нижнему краю каждой полосы моста
@@ -194,7 +195,7 @@ export function drawHouseShadows(g, st, ox, oy) {
 export function drawHouses(g, st, ox, oy) {
   for (const h of st.houses) {
     if (!h.img) continue;
-    g.drawImage(h.img, h.x + ox - h.pad, h.y + oy, h.img.width / 2, h.img.height / 2);
+    g.drawImage(h.img, h.x + ox - h.pad, h.y + oy - (h.lift || 0), h.img.width / 2, h.img.height / 2);
   }
 }
 
