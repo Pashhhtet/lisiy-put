@@ -115,7 +115,7 @@ export function renderDetective(g, cam, t) {
   }
   // пузыри реплик
   g.save();
-  g.font = '600 6px "JetBrains Mono", monospace'; g.textBaseline = 'top'; g.textAlign = 'left'; // моноширинный читается на мелком кегле
+  g.font = BARK_FONT; // моноширинный читается на мелком кегле
   for (const b of BARKS) drawBark(g, b, ox, oy);
   g.restore();
 }
@@ -171,11 +171,18 @@ function wrap(g, text, max) {
   if (cur) lines.push(cur);
   return lines;
 }
+const BARK_FONT = '600 6px "JetBrains Mono", monospace';
 function drawBark(g, b, ox, oy) {
   const e = b.ent, inA = Math.min(1, b.t / 0.18), outA = Math.min(1, (b.life - b.t) / 0.35), a = Math.max(0, Math.min(inA, outA));
   if (a <= 0) return;
-  const lines = b.lines || (b.lines = wrap(g, b.text, 110));
-  const w = Math.ceil(Math.max(...lines.map((l) => g.measureText(l).width))) + 8, h = lines.length * 8 + 5;
+  // шрифт задаём здесь же, а перенос пересчитываем, если шрифт сменился (например, догрузился после первого кадра)
+  g.font = BARK_FONT; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  if (!b.lines || b.font !== g.font) { b.lines = wrap(g, b.text, 110); b.font = g.font; }
+  const lines = b.lines, LH = 8, PX = 4, PY = 3;
+  // высоту букв меряем по-настоящему: на Mac и Windows «верх» строки у браузера разный, из-за этого текст ехал вверх
+  const mt = g.measureText('ЁЙАжру'), asc = Math.ceil(mt.actualBoundingBoxAscent || 5), desc = Math.ceil(mt.actualBoundingBoxDescent || 2);
+  const textH = (lines.length - 1) * LH + asc + desc;
+  const w = Math.ceil(Math.max(...lines.map((l) => g.measureText(l).width))) + PX * 2, h = textH + PY * 2;
   let x = Math.round(e.x + ox - w / 2), y = Math.round(e.y + oy - 44 - h + (1 - inA) * 3);
   x = clamp(x, 2, W - w - 2);
   // у верхнего края экрана пузырь залезал под цель задания и кнопки: тогда показываем его под персонажем
@@ -189,7 +196,7 @@ function drawBark(g, b, ox, oy) {
   g.fillRect(tx - 1.5, y + h, 3, 1.5); g.fillRect(tx - 0.5, y + h + 1.5, 1, 1.5);
   g.globalAlpha = a;
   g.fillStyle = me ? '#ffd9a8' : '#2a1a2a';
-  lines.forEach((l, i) => g.fillText(l, x + 4, y + 3 + i * 8));
+  lines.forEach((l, i) => g.fillText(l, x + PX, y + PY + asc + i * LH));
   g.globalAlpha = 1;
 }
 

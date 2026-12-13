@@ -63,7 +63,7 @@
    {
     "t": "Мисс, вам пора домой.",
     "if": [
-     "cop_closed"
+     "cop_all"
     ]
    }
   ],
@@ -164,7 +164,7 @@
     "if": [
      "saw_hood",
      "!bt_done",
-     "!bt_closed"
+     "!bt_all"
     ]
    }
   ],
