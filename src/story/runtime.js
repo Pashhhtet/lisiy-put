@@ -11,6 +11,7 @@ import { playSpriteAnim } from '../actors/sprite.js';
 import { drawPrompt } from '../play/render.js';
 import { toast, updateHud } from '../ui/hud.js';
 import { openPanel } from '../ui/panels.js';
+import { runAim } from '../ui/minigame-aim.js';
 
 const api = {
   scripts: () => D.scripts,
@@ -51,6 +52,7 @@ const api = {
   code: (c) => new Promise((resolve) => openPanel('code', { ...c, resolve })),
   end: (id) => endChapter(id),
   brawl: (id) => runBrawl(id),
+  mini: async (id) => { if (id !== 'aim') return 0; G.busy++; try { return await runAim(); } finally { G.busy--; } },
   present: (c) => new Promise((resolve) => openPanel('present', { who: c.say, t: c.present, e: c.e, resolve }))
 };
 // Экшен-сцена: мир прячется, рисует и обновляет модуль brawl, по победе возвращаемся в ту же точку.

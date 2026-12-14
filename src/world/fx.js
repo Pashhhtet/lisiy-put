@@ -4,7 +4,7 @@ import { W, H, T, hsh } from '../engine/util.js';
 
 function initFx(m) {
   const kinds = new Set(m.def.fx || []);
-  const state = { dust: [], rain: [], splashes: [], fog: [] };
+  const state = { dust: [], rain: [], splashes: [], fog: [], balloons: [] };
   const mw = Math.max(W, m.w * T), mh = Math.max(H, m.h * T);
   if (kinds.has('dust') || kinds.has('pollen')) {
     const pollen = kinds.has('pollen');
@@ -38,6 +38,16 @@ function initFx(m) {
         sp: 3 + hsh(i, 4, 109) * 4
       });
     }
+  }
+  if (kinds.has('balloons')) {
+    // воздушные шарики под потолком: гроздьями вдоль стен и над кроватью, каждый покачивается на ниточке
+    const cols = [['#e83a52', '#ff8aa0'], ['#f4f0ff', '#ffffff'], ['#b69ae8', '#e0d0ff'], ['#ff9ab8', '#ffd0dc'], ['#ffd84f', '#fff0a0']];
+    const n = Math.min(26, Math.max(12, m.w * 2));
+    for (let i = 0; i < n; i++) {
+      const c = cols[i % cols.length];
+      state.balloons.push({ x: 10 + hsh(i, 1, 131) * (m.w * T - 20), y: T * 1.6 + hsh(i, 2, 137) * T * 1.2, ph: hsh(i, 3, 139) * 6.28, sp: 0.7 + hsh(i, 4, 149) * 0.6, c });
+    }
+    state.balloons.sort((a, b) => a.y - b.y);
   }
   m.fxState = state;
   return state;
@@ -114,4 +124,18 @@ export function drawPxFxOverLight(g, m, ox, oy) {
     g.fillRect(X, Y, 1, 1);
   }
   g.globalAlpha = 1;
+  if (fx.balloons.length) {
+    const t = performance.now() / 1000;
+    for (const b of fx.balloons) {
+      const sway = Math.sin(t * b.sp + b.ph) * 1.6, bob = Math.sin(t * b.sp * 1.3 + b.ph * 2) * 1.2;
+      const X = Math.round(b.x + sway) + ox, Y = Math.round(b.y + bob) + oy;
+      if (X < -8 || X > W + 8 || Y < -12 || Y > H + 20) continue;
+      g.fillStyle = 'rgba(240,230,240,.55)';                                          // ниточка
+      for (let k = 0; k < 9; k++) g.fillRect(Math.round(X + Math.sin(t * 2 + b.ph + k * 0.5) * 0.8 - sway * k / 12), Y + 4 + k, 1, 1);
+      g.fillStyle = '#16121c'; g.fillRect(X - 3, Y - 4, 7, 7); g.fillRect(X - 2, Y - 5, 5, 9);   // контур
+      g.fillStyle = b.c[0]; g.fillRect(X - 2, Y - 4, 5, 7); g.fillRect(X - 1, Y - 5, 3, 9);
+      g.fillStyle = b.c[1]; g.fillRect(X - 1, Y - 3, 1, 2);                            // блик
+      g.fillStyle = b.c[0]; g.fillRect(X, Y + 4, 1, 1);                                // узелок
+    }
+  }
 }

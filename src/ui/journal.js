@@ -88,6 +88,8 @@ function secretHint() {
     mia_yard: !f.sec_basement_seen && ['Мурка всё время ныряет в подвальное окошко. Куда она ходит?',
       f.got_film_roll ? 'Подвальное окошко во дворе. Мурка сыта и покажет дорогу, чутьё (V) подскажет, где окошко.'
         : 'Подвальное окошко во дворе. Одна я туда не полезу, а Мурка проведёт, если её покормить: миска на кухне у Даши.'],
+    bar: !f.sec_promise_seen && ['Под стеклом столика у окна записки-обещания. Одна из них новее остальных.',
+      f.promise_clue ? 'Третья полка с бутылками за стойкой. Одна бутылка без даты.' : 'Столик у окна. Присмотрись к запискам под стеклом ещё раз, и ещё.'],
     lowtown: !f.sec_shrine_seen && ['В Нижнем городе за какой-то решёткой мерцает тёплый свет. Как от свечей.',
       'Ливневая решётка в тупике справа, чутьё (V). Внутри пригодятся оберег на ленте и все лисички, что найду по дороге.'],
   };
@@ -132,6 +134,20 @@ export function renderJournal(linked) {
 }
 
 // ---------------- сумка и соединение предметов ----------------
+const BAG_TOOLS = new Set(['hairpin', 'wire', 'lockpick', 'napkin', 'pen', 'glowstick', 'ribbon', 'charm', 'amulet', 'wrench', 'pistol', 'recorder']);
+const BAG_KEYS = new Set(['bag', 'pie', 'letter', 'photo', 'key_mia', 'key_desk', 'tape_1', 'tape_2', 'film_roll', 'diary_page', 'diary_mia', 'diary_last_page', 'fox_mark']);
+function sortBag(ids) {
+  const g = { keys: [], tools: [], found: [], fox: [], misc: [] };
+  for (const id of ids) {
+    if (id.startsWith('fox_charm_')) g.fox.push(id);
+    else if (id.startsWith('sec_') || id === 'aim_badge') g.found.push(id);
+    else if (BAG_KEYS.has(id)) g.keys.push(id);
+    else if (BAG_TOOLS.has(id)) g.tools.push(id);
+    else g.misc.push(id);
+  }
+  g.fox.sort((a, b) => parseInt(a.slice(10)) - parseInt(b.slice(10)));
+  return [['Важное', g.keys], ['Инструменты', g.tools], ['Разное', g.misc], ['Находки из тайников', g.found], [`Лисички ${g.fox.length}/13`, g.fox]].filter(([, l]) => l.length);
+}
 export function renderInv() {
   const el = $('#panel'), ids = [...S.inv, ...S.clues];
   if (!ids.includes(INV.sel)) { INV.sel = ids[ids.length - 1] || null; INV.read = false; }
@@ -145,12 +161,14 @@ export function renderInv() {
   }
   const slot = (id) => { const v = D.items[id] || {}; return `<button class="iv-slot ${mix.has(id) ? 'mix' : ''} ${id === INV.sel ? 'on' : ''} ${id === INV.combine ? 'held' : ''} ${v.type === 'clue' ? 'clue' : ''} ${S.seen[id] === false ? 'new' : ''}" data-a="iv-pick" data-id="${esc(id)}" draggable="true" title="${esc(v.name || id)}"><canvas data-icon="${esc(v.icon || '')}" width="32" height="32"></canvas><span>${esc(v.name || id)}</span></button>`; };
   const empty = (n) => Array.from({ length: n }, () => '<div class="iv-slot empty"></div>').join('');
-  const items = S.inv.map(slot).join('') + empty(Math.max(8, Math.ceil(S.inv.length / 4) * 4) - S.inv.length);
+  // Сумка разложена по полочкам: Алёна любит, когда всё на своём месте
+  const groups = sortBag(S.inv);
+  const items = groups.map(([title, list]) => `<h3>${esc(title)}</h3><div class="iv-grid">${list.map(slot).join('')}</div>`).join('') || `<div class="iv-grid">${empty(8)}</div>`;
   const clues = S.clues.map(slot).join('');
   const msg = INV.msg ? `<div class="iv-msg ${INV.msg.ok ? 'ok' : ''}"><div class="por-box" data-por="${esc(D.game.player)}" data-emo="${esc(INV.msg.e || 'calm')}"></div><p>${esc(INV.msg.t)}</p></div>` : '';
   const hint = INV.combine ? `<p class="iv-hint">Соединить «${esc(D.items[INV.combine]?.name || '')}» с… — выберите вторую вещь или перетащите одну на другую.</p>` : (mix.size ? '<p class="iv-hint">✦ — эти вещи можно соединить друг с другом. Перетащите одну на другую или нажмите «Соединить с…».</p>' : '<p class="iv-hint dim">Сейчас соединять нечего. Когда у двух вещей появится пара, они загорятся значком ✦.</p>');
   el.innerHTML = `<div class="card inv"><div class="jh"><h2>Сумка Алёны</h2><button data-a="close" class="ghost small">Закрыть</button></div>
-    <div class="iv-body"><div class="iv-grid-wrap"><h3>Вещи</h3><div class="iv-grid">${items}</div>${clues ? `<h3>Улики</h3><div class="iv-grid">${clues}</div>` : ''}</div>
+    <div class="iv-body"><div class="iv-grid-wrap">${items}${clues ? `<h3>Улики</h3><div class="iv-grid">${clues}</div>` : ''}</div>
     <div class="iv-side">${INV.sel ? `<canvas class="big" data-icon="${esc(it.icon || '')}" width="32" height="32"></canvas><h3>${esc(it.name || '')}</h3><p class="kind">${it.type === 'clue' ? 'Улика' : 'Вещь'}</p><p>${esc(it.desc || '')}</p>${mix.has(INV.sel) ? `<p class="iv-pair">✦ Можно соединить с: <b>${esc(D.items[mix.get(INV.sel)]?.name || '')}</b></p>` : ''}${it.read && INV.read ? `<div class="iv-read">${esc(it.read)}</div>` : ''}${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}
       <div class="iv-act">${INV.combine ? '<button data-a="iv-cancel" class="ghost small">Отмена</button>' : '<button data-a="iv-comb" class="small">Соединить с…</button>'}${it.read ? `<button data-a="iv-read" class="ghost small">${INV.read ? 'Свернуть' : 'Прочитать'}</button>` : ''}</div>` : '<p class="empty">Сумка пуста.</p>'}</div></div>${hint}${msg}</div>`;
   el.querySelectorAll('canvas[data-icon]').forEach((c) => drawIcon(c.getContext('2d'), c.dataset.icon));

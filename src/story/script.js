@@ -1,7 +1,7 @@
 // Исполнитель сценариев из data/<глава>/scripts.json. Каждый сценарий — список команд.
 // Команды: say/t/e (реплика; без say — рассказчик; "th":true — мысль), choice, if/then/else, set, unset,
 // give, take, rel+add, var+add/val, quest, sfx, music, wait, shake, fade, go, npc(+face/walk/hide/show/emote),
-// face, walk, emote, anim (анимация куклы: who + anim), look, run, save, toast, end, cam, brawl (экшен-сцена data/levels/<id>.json),
+// mini (мини-игра: счёт в var:mini_<id>), face, walk, emote, anim (анимация куклы: who + anim), look, run, save, toast, end, cam, brawl (экшен-сцена data/levels/<id>.json),
 // present (допрос: показать улику; ok/yes/no/cancel/match).
 // Условия (массив строк, все должны выполняться): "flag", "!flag", "has:item", "!has:item",
 // "rel:kai>=2", "var:x==3", "quest:id".
@@ -76,6 +76,7 @@ export function makeRunner(api) {
     if (c.anim) { api.anim(c.who || 'player', c.anim); return; }
     if (c.look) { S.look[c.look] = { ...(S.look[c.look] || {}), ...c.colors }; api.changed(); return; }
     if (c.run) { await run(c.run); return; }
+    if (c.mini) { const r = (await api.mini(c.mini)) || 0; S.vars['mini_' + c.mini] = r; S.vars['best_' + c.mini] = Math.max(S.vars['best_' + c.mini] || 0, r); api.changed(); return; }
     if (c.save) { api.autosave(); return; }
     if (c.toast) { api.toast(c.toast); return; }
     if (c.cam) { await api.cam(c.cam, c.time); return; }

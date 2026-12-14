@@ -19,7 +19,8 @@
         "data/ch1/night2.json",
         "data/ch1/night3.json",
         "data/ch1/common.json",
-        "data/ch1/secrets.json"
+        "data/ch1/secrets.json",
+        "data/ch1/bar.json"
       ],
       "maps": [
         "home",
@@ -42,7 +43,9 @@
         "sec_zarya",
         "sec_neon",
         "sec_basement",
-        "sec_shrine"
+        "sec_shrine",
+        "bar",
+        "sec_promise"
       ],
       "barks": "data/ch1/barks.json"
     }
@@ -73,6 +76,8 @@
     "sec_zarya": "Будка киномеханика «Зари»",
     "sec_neon": "Старая гримёрка «Неона»",
     "sec_basement": "Кошачий подвал",
-    "sec_shrine": "Святилище тринадцати лисиц"
+    "sec_shrine": "Святилище тринадцати лисиц",
+    "bar": "Бар «В тумане»",
+    "sec_promise": "Комната «Обещание»"
   }
 }
