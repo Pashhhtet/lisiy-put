@@ -52,7 +52,6 @@ export async function startBrawl(id, h) {
   hooks.music?.(L.music || 'chase');
   return new Promise((res) => { finish = res; });
 }
-export const brawlActive = () => !!B && !B.won;
 
 function spawnPlayer(x, y) {
   B.P = { x, y, vx: 0, vy: 0, w: 22, h: 66, face: 1, ground: null, state: 'move', st: 0, anim: 'idle', af: 0,

@@ -21,7 +21,7 @@ export function runDoom() {
     const snap = document.getElementById('cv');
 
     let map, Wm, Hm, P, doors, ents, orbs, msg, keys = {}, mouseDX = 0, hurtT = 0, fireT = 0, handFrame = 0, bob = 0, paused = false, dead = false, won = false, finished = false;
-    let hasKey = false, secret = false, kills = 0, total = 0, started = false, introT = 0, t0 = performance.now(), last = t0, wonT = 0, deadT = 0;
+    let hasKey = false, secret = false, kills = 0, total = 0, started = false, introT = 0, last = performance.now(), wonT = 0, deadT = 0;
     const solidCh = new Set(['#', 'M', 'B', 'C', 'D', 'L', 'S']);
     function reset() {
       map = LEVEL.map(r => r.split('')); Hm = map.length; Wm = map[0].length;

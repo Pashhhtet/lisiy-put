@@ -37,10 +37,6 @@ export function pickPortrait(id, emo = 'calm') {
   return null;
 }
 
-export function hasPortrait(id) {
-  return !!pickPortrait(id, 'calm');
-}
-
 export function renderPortrait(el, id, charDef, emo = 'calm') {
   // Нет нарисованного портрета — окно портрета не показываем (вместо квадратной заглушки)
   if (!id || !pickPortrait(id, emo)) {

@@ -10,7 +10,6 @@ export const [buf, g] = mkc(W * RES, H * RES);
 g.imageSmoothingEnabled = false;
 
 let curScale = 1;
-export const getScreenScale = () => curScale;
 
 export function fitCanvas() {
   const wrap = $('#wrap'), game = $('#game'), pad = $('#pad'), dlg = $('#dlg');

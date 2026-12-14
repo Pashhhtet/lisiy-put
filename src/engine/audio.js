@@ -12,7 +12,6 @@ export async function loadOverrides(path) {
     if (r.ok) OVR = Object.assign({ sfx: {}, music: {} }, await r.json());
   } catch {}
 }
-export function audioReady() { return !!AC; }
 export function initAudio() {
   if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
   try {

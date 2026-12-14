@@ -8,11 +8,11 @@ import { brawlAction } from '../brawl/brawl.js';
 import { $, G } from '../core/state.js';
 import { toast } from './hud.js';
 import { openPanel, closePanel } from './panels.js';
-import { toggleDevMenu, closeDevMenu } from './devmenu.js';
+import { toggleDevMenu, closeDevMenu, DEV } from './devmenu.js';
 
 export function onAction(a, e, repeat) {
   initAudio();
-  if (a === 'debug') { if (!repeat) G.debug = !G.debug; return true; }
+  if (a === 'debug') { if (DEV && !repeat) G.debug = !G.debug; return true; }   // F2: отладка только при запуске из папки проекта
   // F3 — меню отладки: перемещение по локациям и сюжету
   if (a === 'devmenu') { if (!repeat && G.mode === 'play') toggleDevMenu(); return true; }
   if (G.panel === 'dev') { if (a === 'pause') closeDevMenu(); return true; }

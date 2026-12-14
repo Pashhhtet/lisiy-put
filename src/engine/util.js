@@ -6,8 +6,6 @@ export const RES = 2;
 // SC — только для устаревших процедурных холстов hd() до их удаления на Шаге 3
 export const SC = 2;
 export const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-export const lerp = (a, b, t) => a + (b - a) * t;
-
 export function hsh(x, y, s = 0) {
   let n = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 982451653)) | 0;
   n = Math.imul(n ^ (n >>> 13), 1274126177);

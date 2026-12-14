@@ -24,8 +24,6 @@ function load(id) {
   });
   return CACHE[id];
 }
-export function preloadCG(ids) { for (const id of ids) load(id); }
-
 export async function setCG(id, fx) {
   if (!id) { if (G.cg?.cur) G.cg = { prev: G.cg.cur, cur: null, t: 0 }; return; }
   const im = await load(id);
