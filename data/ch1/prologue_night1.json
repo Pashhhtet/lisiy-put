@@ -3244,13 +3244,6 @@
       "th": true
     }
   ],
-  "p_bt_closed": [
-    {
-      "say": "bartender",
-      "e": "cold",
-      "t": "Лимонад. Без вопросов."
-    }
-  ],
   "c_cop_ask": [
     {
       "say": "cop",

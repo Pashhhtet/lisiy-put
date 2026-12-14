@@ -34,7 +34,6 @@
       "!assets/_old/**",
       "!assets/_src/**",
       "!assets/icon.icns",
-      "!assets/icon.png",
       "!assets/**/README.md",
       "!assets/**/.gitkeep"
     ],
