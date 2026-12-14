@@ -13,6 +13,7 @@ import { toast, updateHud } from '../ui/hud.js';
 import { openPanel } from '../ui/panels.js';
 import { runAim } from '../ui/minigame-aim.js';
 import { setCG, clearCG } from '../world/cg.js';
+import { runDoom } from '../doom/doom.js';
 
 const api = {
   scripts: () => D.scripts,
@@ -54,6 +55,7 @@ const api = {
   code: (c) => new Promise((resolve) => openPanel('code', { ...c, resolve })),
   end: (id) => endChapter(id),
   brawl: (id) => runBrawl(id),
+  doom: async () => { G.busy++; music('chase'); try { return await runDoom(); } finally { G.busy--; if (G.map?.def.music) music(G.map.def.music); } },
   mini: async (id) => { if (id !== 'aim') return 0; G.busy++; try { return await runAim(); } finally { G.busy--; } },
   present: (c) => new Promise((resolve) => openPanel('present', { who: c.say, t: c.present, e: c.e, resolve }))
 };
