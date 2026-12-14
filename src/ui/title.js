@@ -9,6 +9,7 @@ import { getMap, startGame, newGame } from '../core/scenes.js';
 import { openPanel, onPanelClick, onPanelInput, fmtTime } from './panels.js';
 import { initPanelFx } from './panel-fx.js';
 import { albumSeen } from '../world/cg.js';
+import { achGot } from './achievements.js';
 
 export function bindUI() {
   addEventListener('pointerdown', () => initAudio(), { once: true });
@@ -23,6 +24,7 @@ export function bindUI() {
     if (k === 'load') openPanel('load');
     if (k === 'settings') openPanel('settings');
     if (k === 'album') openPanel('album');
+    if (k === 'ach') openPanel('ach');
   });
   $('#panel').addEventListener('click', onPanelClick);
   initPanelFx($('#panel'));
@@ -46,6 +48,7 @@ export async function refreshTitle() {
   if (latest) bc.querySelector('small').textContent = `${latest.place || ''} · ${fmtTime(latest.playTime)}`;
   $('#title [data-k=load]').hidden = !latest;
   $('#title [data-k=album]').hidden = albumSeen().size === 0;
+  $('#title [data-k=ach]').hidden = achGot().size === 0;
   $('#saveinfo').textContent = { file: 'Сохранения: файлы на этом компьютере', cloud: 'Сохранения: в вашем аккаунте, на всех устройствах', local: 'Сохранения: в этом браузере' }[Saves.kind()];
   G.latest = latest;
 }

@@ -391,3 +391,9 @@ button{transition:transform .12s cubic-bezier(.2,.9,.3,1.3),background-color .15
 .recap .rc em{grid-column:1/-1;font-style:normal;opacity:.75;font-size:.85em}
 .recap button{opacity:0;animation:rcIn .4s ease forwards;animation-delay:var(--d)}
 @keyframes rcIn{to{opacity:1;transform:none}}
+
+/* достижения */
+.achs .ach-list{list-style:none;padding:0;margin:.5em 0 1em;max-height:60vh;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:.4em}
+.achs .ach{display:flex;flex-direction:column;gap:.15em;padding:.45em .6em;background:#211730;border-radius:4px;border:1px solid rgba(255,217,168,.12)}
+.achs .ach b{color:var(--fox)}.achs .ach span{font-size:.8em;opacity:.8}
+.achs .ach.no{opacity:.45;filter:grayscale(1)}

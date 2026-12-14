@@ -1,5 +1,6 @@
 // Сцены и сохранения: переходы между картами, затемнение, автосохранение, старт/конец игры.
 // Интерфейс (HUD и панели) берётся из ui/; связан с story/runtime.js, play/movement.js, engine/save.js.
+import { checkAchievements } from '../ui/achievements.js';
 import { T } from '../engine/util.js';
 import { sfx, music, ambience } from '../engine/audio.js';
 import { Saves, newState } from '../engine/save.js';
@@ -104,6 +105,7 @@ export function newGame() { startGame(newState(D.game.start)); }
 export async function endChapter() {
   S.flags.ch1_done = true;
   S.quest = 'done';
+  checkAchievements();
   await fade(1);
   autosave(true);
   openPanel('recap');   // сначала «Твои решения», потом итоговая карточка

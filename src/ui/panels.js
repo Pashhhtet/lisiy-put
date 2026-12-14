@@ -1,5 +1,6 @@
 // Панели поверх игры: пауза, сохранение/загрузка, настройки, допрос, подтверждение, конец главы.
 // Дневник и сумка рисуются в ui/journal.js. Здесь же настройки (SET) и форматирование времени.
+import { achHTML } from './achievements.js';
 import { esc } from '../engine/util.js';
 import { noteJournalOpen } from './journal.js';
 import { sfx, setVol, getVol } from '../engine/audio.js';
@@ -29,7 +30,9 @@ export async function openPanel(kind, arg) {
   if (kind === 'pause') {
     el.innerHTML = `<div class="card menu"><h2>Пауза</h2><p class="sub">${esc(S.place || '')} · ${esc(fmtTime(S.playTime))}</p>
       <button data-a="close">Продолжить</button><button data-a="journal">Дневник</button><button data-a="save">Сохранить</button>
-      <button data-a="load">Загрузить</button><button data-a="settings">Настройки</button>${albumSeen().size ? '<button data-a="album">Альбом</button>' : ''}<button data-a="title" class="ghost">Главное меню</button></div>`;
+      <button data-a="load">Загрузить</button><button data-a="settings">Настройки</button>${albumSeen().size ? '<button data-a="album">Альбом</button>' : ''}<button data-a="ach">Достижения</button><button data-a="title" class="ghost">Главное меню</button></div>`;
+  } else if (kind === 'ach') {
+    el.innerHTML = achHTML(esc);
   } else if (kind === 'album') {
     const seen = albumSeen(), view = panelArg && panelArg.view;
     el.innerHTML = view ? `<div class="card album-view"><img src="assets/cg/${esc(view)}.png" alt=""><p>${esc((ALBUM.find(([i]) => i === view) || [])[1] || '')}</p><button data-a="album">Назад к альбому</button></div>`
@@ -181,6 +184,7 @@ export async function onPanelClick(e) {
   else if (a === 'back') { if (G.mode === 'title') closePanel(); else openPanel('pause'); }
   else if (a === 'journal') openPanel('journal');
   else if (a === 'album') openPanel('album');
+  else if (a === 'ach') openPanel('ach');
   else if (a === 'album-view') openPanel('album', { view: b.dataset.id });
   else if (a === 'save' || a === 'load' || a === 'settings') openPanel(a);
   else if (a === 'save-slot') { await Saves.write(b.dataset.s, snapshot()); sfx('save'); toast(`Сохранено в слот ${b.dataset.s}`); openPanel('save'); }

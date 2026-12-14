@@ -1,5 +1,6 @@
 // Исполнитель сценариев в игре: связывает интерпретатор (story/script.js) с диалогами, картой, звуком и драками.
 // Здесь же выдача предметов, смена цели, эмоции, ходьба по сценарию и экшен-сцена. Вызывается из движения, взаимодействия, сцен.
+import { checkAchievements } from '../ui/achievements.js';
 import { T } from '../engine/util.js';
 import { sfx, music, ambience } from '../engine/audio.js';
 import { say, choose } from './dialog.js';
@@ -21,7 +22,7 @@ const api = {
   aborted: () => G.mode !== 'play' && G.mode !== 'brawl',
   say: (who, t, e, th) => say(who, t, e, th),
   choose: (who, t, opts, e) => choose(who, t, opts, e),
-  changed: () => { G.dirty = true; updateHud(); },
+  changed: () => { G.dirty = true; updateHud(); checkAchievements(); },
   give: (id, silent) => give(id, silent),
   relChanged: (who, n) => { if (n > 0) toast(`${D.game.relations[who] || who} запомнит это  ♥`); },
   quest: (id) => setQuest(id),
@@ -108,7 +109,7 @@ export function give(id, silent) {
     toast(it.type === 'clue' ? `Новая улика: ${it.name}` : `Получено: ${it.name}`);
     if (it.type === 'clue' && S.clues.length === 1) setTimeout(() => toast('Улики собираются в дневнике — клавиша C'), 2600);
   }
-  G.dirty = true; updateHud();
+  G.dirty = true; updateHud(); checkAchievements();
 }
 export function setQuest(id) {
   if (S.quest === id) return;
