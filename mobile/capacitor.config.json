@@ -1,0 +1,8 @@
+{
+  "appId": "com.pashhhtet.lisiyput",
+  "appName": "Лисий путь",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0b0812"
+  }
+}

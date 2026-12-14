@@ -10,6 +10,7 @@ import { openPanel, onPanelClick, onPanelInput, fmtTime } from './panels.js';
 import { initPanelFx } from './panel-fx.js';
 import { albumSeen } from '../world/cg.js';
 import { achGot } from './achievements.js';
+import { checkUpdate } from '../core/native.js';
 
 export function bindUI() {
   addEventListener('pointerdown', () => initAudio(), { once: true });
@@ -49,8 +50,9 @@ export async function refreshTitle() {
   $('#title [data-k=load]').hidden = !latest;
   $('#title [data-k=album]').hidden = albumSeen().size === 0;
   $('#title [data-k=ach]').hidden = achGot().size === 0;
-  $('#saveinfo').textContent = { file: 'Сохранения: файлы на этом компьютере', cloud: 'Сохранения: в вашем аккаунте, на всех устройствах', local: 'Сохранения: в этом браузере' }[Saves.kind()];
+  $('#saveinfo').textContent = { phone: 'Сохранения: на этом телефоне', file: 'Сохранения: файлы на этом компьютере', cloud: 'Сохранения: в вашем аккаунте, на всех устройствах', local: 'Сохранения: в этом браузере' }[Saves.kind()];
   G.latest = latest;
+  checkUpdate();
 }
 function continueGame() { if (G.latest) startGame(JSON.parse(JSON.stringify(G.latest))); }
 function confirmNew() {

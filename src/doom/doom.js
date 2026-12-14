@@ -3,6 +3,7 @@
 // Перед уровнем катсцена: экран автомата глючит, молнии, Алёну затягивает внутрь.
 // Управление: W/S или ↑/↓ — вперёд/назад, A/D — шаг вбок, ←/→ или мышь — поворот, клик/Z/пробел — выстрел,
 // E/Enter — открыть, Shift — бег, Esc — пауза. Двери открываются и просто подходом.
+import { input } from '../engine/input.js';
 import { sfx } from '../engine/audio.js';
 import { buildTextures } from './textures.js';
 import { buildSprites } from './sprites.js';
@@ -12,7 +13,10 @@ const SW = 320, SH = 180, VH = 150, FOV = 0.7;
 export function runDoom() {
   return new Promise(async (resolve) => {
     const wrap = document.createElement('div'); wrap.className = 'doom';
-    wrap.innerHTML = '<canvas width="320" height="180"></canvas><p>W A S D · мышь или ←/→ · клик, Z или пробел: выстрел · E: открыть · Esc: пауза</p>';
+    const TOUCH = input.touch;
+    wrap.innerHTML = '<canvas width="320" height="180"></canvas>' + (TOUCH
+      ? '<div class="dm-t"><div class="dm-look"></div><div class="dm-stick"><div class="dm-knob"></div></div><div class="dm-btns"><button data-b="quit" class="dm-quit">Выйти</button><button data-b="use">Открыть</button><button data-b="fire" class="dm-fire">Огонь</button></div><button data-b="pause" class="dm-pause">II</button></div>'
+      : '<p>W A S D · мышь или ←/→ · клик, Z или пробел: выстрел · E: открыть · Esc: пауза</p>');
     document.body.appendChild(wrap);
     const cvs = wrap.querySelector('canvas'), g = cvs.getContext('2d'); g.imageSmoothingEnabled = false;
     const img = g.createImageData(SW, VH), buf = new Uint32Array(img.data.buffer), zbuf = new Float32Array(SW);
@@ -20,6 +24,7 @@ export function runDoom() {
     const face = {}; await Promise.all(['calm', 'angry', 'fear', 'shock', 'determined'].map((e) => new Promise((r) => { const im = new Image(); im.onload = () => { face[e] = im; r(); }; im.onerror = r; im.src = `assets/px/portraits/alena/${e}.png`; })));
     const snap = document.getElementById('cv');
 
+    let tjx = 0, tjy = 0;   // сенсорный стик: шаг вбок и вперёд/назад
     let map, Wm, Hm, P, doors, ents, orbs, msg, keys = {}, mouseDX = 0, hurtT = 0, fireT = 0, handFrame = 0, bob = 0, paused = false, dead = false, won = false, finished = false;
     let hasKey = false, secret = false, kills = 0, total = 0, started = false, introT = 0, last = performance.now(), wonT = 0, deadT = 0;
     const solidCh = new Set(['#', 'M', 'B', 'C', 'D', 'L', 'S']);
@@ -65,6 +70,36 @@ export function runDoom() {
     const onDown = (e) => { e.preventDefault(); if (paused) { paused = false; } if (document.pointerLockElement !== cvs) cvs.requestPointerLock?.(); else if (!dead && !won) fire(); };
     window.addEventListener('keydown', onKey, true); window.addEventListener('keyup', onKey, true);
     document.addEventListener('mousemove', onMouse); cvs.addEventListener('mousedown', onDown);
+    // ---------- сенсорное управление (телефон): стик слева, поворот свайпом справа, кнопки ----------
+    if (TOUCH) {
+      const stick = wrap.querySelector('.dm-stick'), knob = wrap.querySelector('.dm-knob'), look = wrap.querySelector('.dm-look');
+      let sid = null, lid = null, lx = 0;
+      const sMove = (e) => {
+        const r = stick.getBoundingClientRect(), R = r.width / 2;
+        let dx = (e.clientX - r.left - R) / R, dy = (e.clientY - r.top - R) / R; const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; }
+        tjx = Math.abs(dx) > 0.25 ? dx : 0; tjy = Math.abs(dy) > 0.25 ? dy : 0;
+        knob.style.transform = `translate(${dx * R * 0.6}px,${dy * R * 0.6}px)`;
+      };
+      stick.addEventListener('pointerdown', (e) => { sid = e.pointerId; try { stick.setPointerCapture(sid); } catch {} sMove(e); });
+      stick.addEventListener('pointermove', (e) => { if (e.pointerId === sid) sMove(e); });
+      const sEnd = (e) => { if (e.pointerId !== sid) return; sid = null; tjx = tjy = 0; knob.style.transform = ''; };
+      stick.addEventListener('pointerup', sEnd); stick.addEventListener('pointercancel', sEnd);
+      look.addEventListener('pointerdown', (e) => { lid = e.pointerId; lx = e.clientX; try { look.setPointerCapture(lid); } catch {} if (paused) paused = false; });
+      look.addEventListener('pointermove', (e) => { if (e.pointerId !== lid) return; mouseDX += (e.clientX - lx) * 2.4; lx = e.clientX; });
+      const lEnd = (e) => { if (e.pointerId === lid) lid = null; };
+      look.addEventListener('pointerup', lEnd); look.addEventListener('pointercancel', lEnd);
+      for (const b of wrap.querySelectorAll('.dm-t button')) b.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        const k = b.dataset.b;
+        if (k === 'pause') { paused = !paused; return; }
+        if (k === 'quit') { finish(false); return; }
+        if (paused) { paused = false; return; }
+        if (dead) { reset(); return; }
+        if (won) return;
+        if (k === 'fire') fire();
+        if (k === 'use') { const tx = (P.x + P.dx * 0.9) | 0, ty = (P.y + P.dy * 0.9) | 0; tryOpen(tx, ty, true); }
+      });
+    }
     function finish(done) {
       if (finished) return; finished = true;
       window.removeEventListener('keydown', onKey, true); window.removeEventListener('keyup', onKey, true);
@@ -109,6 +144,7 @@ export function runDoom() {
       let mx = 0, my = 0;
       if (keys.KeyW || keys.ArrowUp) { mx += P.dx; my += P.dy; } if (keys.KeyS || keys.ArrowDown) { mx -= P.dx; my -= P.dy; }
       if (keys.KeyA) { mx += P.dy; my -= P.dx; } if (keys.KeyD) { mx -= P.dy; my += P.dx; }
+      if (tjx || tjy) { mx += P.dx * -tjy - P.dy * tjx; my += P.dy * -tjy + P.dx * tjx; }
       const ml = Math.hypot(mx, my);
       if (ml > 0) {
         mx = mx / ml * sp; my = my / ml * sp; const r = 0.22;
@@ -243,8 +279,9 @@ export function runDoom() {
         const lines = wrapText(msg.t, 290); g.fillStyle = 'rgba(10,6,16,.75)'; g.fillRect(8, 6, SW - 16, lines.length * 9 + 6);
         g.fillStyle = msg.t.startsWith('Вера') ? '#c4a8ff' : '#ffd9a8'; lines.forEach((l, i) => g.fillText(l, 14, 9 + i * 9));
       }
-      if (paused) overlay('ПАУЗА', 'Esc: продолжить · Q: выйти из воспоминания');
-      if (dead) overlay('Алёна теряет сознание…', 'Z: попробовать снова · Esc, затем Q: выйти');
+      if (paused) overlay('ПАУЗА', TOUCH ? 'Коснись экрана: продолжить · «Выйти»: покинуть воспоминание' : 'Esc: продолжить · Q: выйти из воспоминания');
+      if (dead) overlay('Алёна теряет сознание…', TOUCH ? '«Огонь»: попробовать снова · II, затем «Выйти»' : 'Z: попробовать снова · Esc, затем Q: выйти');
+      if (TOUCH) wrap.classList.toggle('paused', paused);
     }
     function overlay(a, b) { g.fillStyle = 'rgba(10,6,16,.82)'; g.fillRect(0, 50, SW, 52); g.textBaseline = 'middle'; g.font = '700 12px "Pixelify Sans", monospace'; g.fillStyle = '#ffd84f'; g.fillText(a, SW / 2 - g.measureText(a).width / 2, 68); g.font = '7px "JetBrains Mono", monospace'; g.fillStyle = '#e8f0e8'; g.fillText(b, SW / 2 - g.measureText(b).width / 2, 86); }
     function wrapText(t, max) { const w = t.split(' '), out = []; let cur = ''; for (const s of w) { const n = cur ? cur + ' ' + s : s; if (g.measureText(n).width > max && cur) { out.push(cur); cur = s; } else cur = n; } if (cur) out.push(cur); return out; }

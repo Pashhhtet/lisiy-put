@@ -32,6 +32,11 @@ export function initAudio() {
 async function loadBuf(key, p) {
   try { const r = await fetch(p); if (!r.ok) return; buffers[key] = await AC.decodeAudioData(await r.arrayBuffer()); } catch {}
 }
+/** Игра свёрнута (телефон): глушим WebAudio и файловую музыку, при возврате включаем. */
+export function setAppActive(on) {
+  try { if (AC) on ? AC.resume() : AC.suspend(); } catch {}
+  try { if (bufSrc) on ? bufSrc.play() : bufSrc.pause(); } catch {}
+}
 export function getVol() { return { ...vol }; }
 export function setVol(o) { Object.assign(vol, o); applyVol(); }
 function applyVol() {

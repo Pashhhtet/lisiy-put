@@ -13,3 +13,10 @@ _to_delete/
 *.tgz
 .rt.mjs
 NPC/
+
+# Android: генерируется при сборке
+mobile/www/
+mobile/android/
+mobile/node_modules/
+mobile/package-lock.json
+android-key/

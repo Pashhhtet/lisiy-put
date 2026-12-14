@@ -69,7 +69,7 @@ let cloud = null; // { col } — коллекция личных докумен�
 const busy = {}, queued = {};
 
 export const Saves = {
-  kind() { return electron ? 'file' : cloud ? 'cloud' : 'local'; },
+  kind() { return electron ? (electron.kind || 'file') : cloud ? 'cloud' : 'local'; },
   async initCloud(onReady) {
     if (electron) return;
     // window.claude может появиться не сразу — ждём до 15 с

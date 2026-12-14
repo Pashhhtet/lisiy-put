@@ -1,5 +1,6 @@
 // Точка входа: загрузка контента и старт (boot), игровой цикл (loop), отладочный window.__lp.
 // Всё остальное — в модулях core/, story/, play/, ui/ (см. docs/ARCHITECTURE.md).
+import './core/native.js';   // Android: должен загрузиться раньше engine/save.js
 import { loadJSON } from './engine/util.js';
 import { setGroundItems } from './world/tilemap.js';
 import { initInput } from './engine/input.js';

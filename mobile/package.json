@@ -1,0 +1,12 @@
+{
+  "name": "lisiy-put-android",
+  "private": true,
+  "description": "Обёртка Capacitor: собирает Android-версию игры (APK). Собирается в GitHub Actions, см. .github/workflows/release.yml",
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/cli": "^7.4.0",
+    "@capacitor/core": "^7.4.0",
+    "@capacitor/preferences": "^7.0.0"
+  }
+}

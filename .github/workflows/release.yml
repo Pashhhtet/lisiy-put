@@ -12,6 +12,9 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
+    outputs:
+      new: ${{ steps.ver.outputs.new }}
+      v: ${{ steps.ver.outputs.v }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,8 +41,56 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "v${{ steps.ver.outputs.v }}" --target "${{ github.sha }}" --title "Лисий путь ${{ steps.ver.outputs.v }}" --notes "Обновление игры. Сохранения не пропадают."
+          gh release create "v${{ steps.ver.outputs.v }}" --target "${{ github.sha }}" --title "Лисий путь ${{ steps.ver.outputs.v }}" --notes "Обновление игры. Сохранения не пропадают. Windows: установщик ниже (игра обновляется сама). Android: LisiyPut.apk."
       - if: steps.ver.outputs.new == 'yes'
         run: npx electron-builder --win nsis --publish always
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Android: APK из той же версии игры (Capacitor), прикладывается к тому же релизу как LisiyPut.apk.
+  # Нужны секреты ANDROID_KEYSTORE (base64 ключа) и ANDROID_KEY_PASSWORD; без них шаг пропускается.
+  android:
+    needs: windows
+    if: needs.windows.outputs.new == 'yes'
+    runs-on: ubuntu-latest
+    env:
+      KS: ${{ secrets.ANDROID_KEYSTORE }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Check signing key
+        id: key
+        run: |
+          if [ -z "$KS" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then echo "::warning::Нет секретов ANDROID_KEYSTORE / ANDROID_KEY_PASSWORD, APK не собирается"; echo "ok=no" >> $GITHUB_OUTPUT; else echo "ok=yes" >> $GITHUB_OUTPUT; fi
+      - if: steps.key.outputs.ok == 'yes'
+        uses: actions/checkout@v4
+      - if: steps.key.outputs.ok == 'yes'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: steps.key.outputs.ok == 'yes'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Build web and Android project
+        if: steps.key.outputs.ok == 'yes'
+        run: |
+          node tools/build-web.mjs
+          cd mobile
+          npm install --no-audit --no-fund
+          npx cap add android
+          node patch-android.mjs
+          npx cap sync android
+      - name: Build signed APK
+        if: steps.key.outputs.ok == 'yes'
+        run: |
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/lisiyput.jks"
+          export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/lisiyput.jks"
+          cd mobile/android
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/LisiyPut.apk"
+      - name: Upload APK to release
+        if: steps.key.outputs.ok == 'yes'
+        run: gh release upload "v${{ needs.windows.outputs.v }}" LisiyPut.apk --clobber

@@ -107,7 +107,7 @@ export function give(id, silent) {
   if (!silent) {
     sfx(it.type === 'clue' ? 'clue' : 'pick');
     toast(it.type === 'clue' ? `Новая улика: ${it.name}` : `Получено: ${it.name}`);
-    if (it.type === 'clue' && S.clues.length === 1) setTimeout(() => toast('Улики собираются в дневнике — клавиша C'), 2600);
+    if (it.type === 'clue' && S.clues.length === 1) setTimeout(() => toast('Улики собираются в дневнике (клавиша C)'), 2600);
   }
   G.dirty = true; updateHud(); checkAchievements();
 }

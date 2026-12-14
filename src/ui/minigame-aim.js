@@ -1,6 +1,7 @@
 // Мини-игра «Тактика» на автомате в баре «В тумане»: вид сверху, мишени выглядывают из-за укрытий,
 // таймер закладки 40 с, очки за попадание (+1) и в голову (+2). Мышь или стрелки, выстрел: клик, Z, пробел, Enter.
 // Возвращает Promise<number> со счётом. Своё окно поверх игры, ввод не уходит в игру.
+import { input } from '../engine/input.js';
 import { sfx } from '../engine/audio.js';
 
 const LW = 240, LH = 150, TIME = 40;
@@ -13,7 +14,7 @@ export function runAim() {
   return new Promise((resolve) => {
     const wrap = document.createElement('div');
     wrap.className = 'mini-aim';
-    wrap.innerHTML = '<canvas width="240" height="150"></canvas><p>Мышь или стрелки: прицел · клик, Z или пробел: выстрел · Esc: выйти</p>';
+    wrap.innerHTML = '<canvas width="240" height="150"></canvas><p>' + (input.touch ? 'Касайся целей, чтобы стрелять' : 'Мышь или стрелки: прицел · клик, Z или пробел: выстрел · Esc: выйти') + '</p>';
     document.body.appendChild(wrap);
     const cv = wrap.querySelector('canvas'), g = cv.getContext('2d');
     g.imageSmoothingEnabled = false;
@@ -55,11 +56,11 @@ export function runAim() {
       }
       keys[e.key] = e.type === 'keydown';
     };
-    cv.addEventListener('mousemove', onMove); cv.addEventListener('mousedown', onDown);
+    cv.addEventListener('pointermove', onMove); cv.addEventListener('pointerdown', onDown);   // pointer: мышь и касание
     window.addEventListener('keydown', onKey, true); window.addEventListener('keyup', onKey, true);
     function finish() {
       if (done) return; done = true;
-      cv.removeEventListener('mousemove', onMove); cv.removeEventListener('mousedown', onDown);
+      cv.removeEventListener('pointermove', onMove); cv.removeEventListener('pointerdown', onDown);
       window.removeEventListener('keydown', onKey, true); window.removeEventListener('keyup', onKey, true);
       wrap.remove(); resolve(score);
     }
@@ -107,7 +108,7 @@ export function runAim() {
         R(40, 50, 160, 50, 'rgba(10,14,12,.92)'); g.fillStyle = '#ffd84f'; g.font = '9px monospace';
         g.fillText('РАУНД ОКОНЧЕН', 86, 64); g.fillStyle = '#e8f0e8';
         g.fillText(`Счёт ${score} · точность ${shots ? Math.round(hits / shots * 100) : 0}%`, 56, 78);
-        g.fillText('Z или клик: дальше', 76, 92);
+        g.fillText(input.touch ? 'Коснись: дальше' : 'Z или клик: дальше', input.touch ? 88 : 76, 92);
       }
     }
     function step(now) {

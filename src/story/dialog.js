@@ -3,6 +3,7 @@
 import { look } from '../engine/sprites.js';
 import { renderPortrait, speak, tickPortraits } from '../engine/portraits.js';
 import { sfx } from '../engine/audio.js';
+import { forInput } from '../engine/input.js';
 
 const el = {}, por = { ctx: null };
 let cur = null, speed = 42, getState = () => null;
@@ -38,7 +39,7 @@ function show(who, emo, thought) {
 export function say(who, text, emo, thought) {
   return new Promise((res) => {
     const lk = (who && look(who, getState())) || {};
-    cur = { who, full: String(text), i: 0, acc: 0, res, voice: { p: lk.voice || 520, t: lk.vtype }, lastV: 0 };
+    cur = { who, full: forInput(String(text)), i: 0, acc: 0, res, voice: { p: lk.voice || 520, t: lk.vtype }, lastV: 0 };
     el.opts.innerHTML = ''; el.txt.textContent = ''; el.more.hidden = true;
     show(who, emo, thought);
   });
@@ -47,7 +48,7 @@ export function say(who, text, emo, thought) {
 export function choose(who, text, options, emo) {
   return new Promise((res) => {
     const lk = (who && look(who, getState())) || {};
-    cur = { who, full: String(text || ''), i: 0, acc: 0, choice: true, res, voice: { p: lk.voice || 520, t: lk.vtype }, lastV: 0, opts: options, sel: 0, armAt: now() + 450 };
+    cur = { who, full: forInput(String(text || '')), i: 0, acc: 0, choice: true, res, voice: { p: lk.voice || 520, t: lk.vtype }, lastV: 0, opts: options, sel: 0, armAt: now() + 450 };
     el.txt.textContent = ''; el.more.hidden = true;
     show(who, emo, false);
     el.opts.innerHTML = '';
