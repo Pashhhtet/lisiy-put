@@ -37,7 +37,8 @@ function show(who, emo, thought) {
 
 export function say(who, text, emo, thought) {
   return new Promise((res) => {
-    cur = { who, full: String(text), i: 0, acc: 0, res, voice: (who && look(who, getState()) || {}).voice || 520 };
+    const lk = (who && look(who, getState())) || {};
+    cur = { who, full: String(text), i: 0, acc: 0, res, voice: { p: lk.voice || 520, t: lk.vtype }, lastV: 0 };
     el.opts.innerHTML = ''; el.txt.textContent = ''; el.more.hidden = true;
     show(who, emo, thought);
   });
@@ -45,7 +46,8 @@ export function say(who, text, emo, thought) {
 
 export function choose(who, text, options, emo) {
   return new Promise((res) => {
-    cur = { who, full: String(text || ''), i: 0, acc: 0, choice: true, res, voice: 520, opts: options, sel: 0, armAt: now() + 450 };
+    const lk = (who && look(who, getState())) || {};
+    cur = { who, full: String(text || ''), i: 0, acc: 0, choice: true, res, voice: { p: lk.voice || 520, t: lk.vtype }, lastV: 0, opts: options, sel: 0, armAt: now() + 450 };
     el.txt.textContent = ''; el.more.hidden = true;
     show(who, emo, false);
     el.opts.innerHTML = '';
@@ -68,6 +70,7 @@ function pick(k) {
 }
 function hideSoon() { setTimeout(() => { if (!cur) { el.dlg.hidden = true; el.dlg.classList.remove('talking'); por.sig = null; } }, 0); }
 
+const VOWEL = { а: 1, о: 0.94, у: 0.89, ы: 0.92, и: 1.12, е: 1.06, э: 1.03, я: 1.02, ю: 0.95, ё: 1, a: 1, o: 0.94, u: 0.9, i: 1.12, e: 1.06, y: 1.04 };
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
 // Защита от случайного выбора: при зажатой клавише (автоповтор) и первые 0,45 с после появления вариантов
@@ -110,7 +113,15 @@ export function updateDialog(dt) {
     }
     if (typed) {
       el.txt.textContent = cur.full.slice(0, cur.i);
-      if (cur.i % 2 === 0 && !/\s/.test(cur.full[cur.i - 1] || ' ')) sfx('blip', cur.voice);
+      // голос: «слог» на гласную, высота чуть зависит от гласной; не чаще 55 мс; у рассказчика и в мыслях тихий щелчок
+      const ch = (cur.full[cur.i - 1] || ' ').toLowerCase(), t = now();
+      const k = VOWEL[ch];
+      const spoken = cur.look && !el.dlg.classList.contains('thought');
+      if (k && t - cur.lastV > (spoken ? 55 : 95)) {
+        cur.lastV = t;
+        if (spoken) sfx('voice', { p: cur.voice.p * k, t: cur.voice.t });
+        else sfx('blip', cur.look ? cur.voice.p : 520);   // рассказчик и мысли: прежний тихий щелчок
+      }
     }
     if (cur.i >= cur.full.length) { speak(el.por, ' '); if (!cur.choice) el.more.hidden = false; }
   }

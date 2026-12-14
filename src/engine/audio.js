@@ -73,8 +73,25 @@ function playBuf(key, to, loop = false) {
   const s = AC.createBufferSource(); s.buffer = b; s.loop = loop; s.connect(to); s.start(); return s;
 }
 
+// тембры голосов: короткий «слог» на каждую гласную
+const VOICES = {
+  soft: (p) => { tone(p, 0.055, { type: 'triangle', vol: 0.05, attack: 0.006 }); },
+  warm: (p) => { tone(p, 0.07, { type: 'sine', vol: 0.06, attack: 0.008 }); tone(p * 2, 0.04, { type: 'triangle', vol: 0.012 }); },
+  bright: (p) => { tone(p, 0.045, { type: 'triangle', vol: 0.045, slide: p * 0.08 }); tone(p * 2, 0.03, { type: 'sine', vol: 0.015 }); },
+  dry: (p) => { tone(p, 0.032, { type: 'square', vol: 0.022, attack: 0.002 }); },
+  rough: (p) => { tone(p, 0.05, { type: 'sawtooth', vol: 0.022, slide: -p * 0.1 }); noise(0.03, { freq: p * 3, q: 2, vol: 0.02 }); },
+  breath: (p) => { noise(0.08, { freq: p * 4, q: 6, vol: 0.05 }); tone(p, 0.08, { type: 'sine', vol: 0.012 }); },
+  chime: (p) => { tone(p, 0.12, { type: 'sine', vol: 0.04 }); tone(p * 2.01, 0.25, { type: 'sine', vol: 0.014, when: 0.03 }); },
+  cat: (p) => { tone(p, 0.07, { type: 'triangle', vol: 0.04, slide: p * 0.25 }); }
+};
+
 const SFX = {
   blip: (p = 600) => { tone(p * (0.97 + Math.random() * 0.06), 0.035, { type: 'square', vol: 0.025 }); },
+  // голос персонажа: v = { p: высота, t: тембр } (data/characters.json → voice, vtype)
+  voice: (v = {}) => {
+    const p = (v.p || 520) * (0.98 + Math.random() * 0.04), f = VOICES[v.t] || VOICES.soft;
+    f(p);
+  },
   pick: () => { noise(0.06, { freq: 1600, q: 1, vol: 0.04 }); [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.16, { type: 'triangle', vol: 0.05, when: 0.04 + i * 0.06 })); tone(2093, 0.4, { type: 'sine', vol: 0.02, when: 0.28 }); },
   clue: () => { tone(392, 0.12, { type: 'triangle', vol: 0.08 }); tone(523, 0.12, { type: 'triangle', vol: 0.08, when: 0.1 }); tone(740, 0.3, { type: 'triangle', vol: 0.07, when: 0.2 }); },
   door: () => { noise(0.25, { freq: 380, q: 4, vol: 0.12 }); tone(210, 0.18, { type: 'sawtooth', vol: 0.03, slide: 60 }); tone(110, 0.08, { type: 'sine', vol: 0.15, when: 0.22 }); },
