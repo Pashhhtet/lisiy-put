@@ -5,7 +5,7 @@ import { drawIcon } from '../engine/sprites.js';
 import { cameraOffset } from '../core/camera.js';
 import { drawGid, findTileset, GID_MASK } from './tileset.js';
 import { buildCity, drawCity, drawCityShadows } from './city.js';
-import { buildStructures, drawHouseShadows, drawHouses, drawRails, drawFringes } from './structures.js';
+import { buildStructures, drawHouseShadows, drawHouses, drawHouseTops, drawRails, drawFringes } from './structures.js';
 import { drawActorSprite } from '../actors/sprite.js';
 import { renderPxLighting } from './lighting.js';
 import { drawPxFxUnderLight, drawPxFxOverLight } from './fx.js';
@@ -299,6 +299,7 @@ export function renderTilemap(g, m, cam, t, actors = [], state = null) {
     }
   }
 
+  if (st.houses.length) drawHouseTops(g, st, ox, oy);   // герой за домом уходит за крышу
   drawLayerList(g, m.tilesets, m.layers.above, m.w, x0, x1, y0, y1, ox, oy, timeMs, skip);
   drawPxFxUnderLight(g, m, ox, oy);
   renderPxLighting(g, m, ox, oy, t, actors);

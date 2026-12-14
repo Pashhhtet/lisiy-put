@@ -3677,7 +3677,10 @@
   ],
   "prologue_evening": [
     {
-      "set": "evening_done"
+      "set": [
+        "evening_done",
+        "home_mom"
+      ]
     },
     {
       "go": "home",
@@ -3725,6 +3728,9 @@
     },
     {
       "fade": "out"
+    },
+    {
+      "unset": "home_mom"
     },
     {
       "wait": 0.5

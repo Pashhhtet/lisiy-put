@@ -199,6 +199,14 @@ export function drawHouses(g, st, ox, oy) {
   }
 }
 
+/** Верх крыши, поднятый над клетками дома (lift): рисуется поверх актёров, чтобы герой за домом уходил за крышу, а не стоял на ней. */
+export function drawHouseTops(g, st, ox, oy) {
+  for (const h of st.houses) {
+    if (!h.img || !h.lift) continue;
+    g.drawImage(h.img, 0, 0, h.img.width, h.lift * 2, h.x + ox - h.pad, h.y + oy - h.lift, h.img.width / 2, h.lift);
+  }
+}
+
 /** Перила моста: доски на столбиках + тень на воде. */
 export function drawRails(g, st, ox, oy) {
   for (const r of st.rails) {
