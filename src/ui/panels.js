@@ -84,6 +84,12 @@ export async function openPanel(kind, arg) {
     openDocState(arg.id, arg.resolve);
   } else if (kind === 'confirm') {
     el.innerHTML = `<div class="card menu"><p class="q">${esc(arg.text)}</p><button data-a="${arg.yes}">Да</button><button data-a="back" class="ghost">Отмена</button></div>`;
+  } else if (kind === 'recap') {
+    G.endShownAt = performance.now();
+    const rows = recapRows(); G.recapWait = (0.6 + rows.length * 0.7) * 1000;
+    el.innerHTML = `<div class="card recap"><p class="kicker">Глава 1. «Пропавшая Даша»</p><h2>Твои решения</h2>
+      <ul class="rc">${rows.map(([t, c, d], i) => `<li style="--d:${0.5 + i * 0.7}s"><span class="rc-t">${esc(t)}</span><b>${esc(c)}</b>${d ? `<em>${esc(d)}</em>` : ''}</li>`).join('')}</ul>
+      <button data-a="recap-next" style="--d:${0.6 + rows.length * 0.7}s">Дальше</button></div>`;
   } else if (kind === 'end') {
     G.endShownAt = performance.now();
     const allClues = Object.entries(D.items).filter(([, v]) => v.type === 'clue');
@@ -91,8 +97,8 @@ export async function openPanel(kind, arg) {
     const rel = Object.entries(D.game.relations).map(([k, n]) => `<li><span>${esc(n)}</span><b>${'♥'.repeat(Math.max(0, S.rel[k] || 0)) || '—'}</b></li>`).join('');
     const lead = S.flags.night3_done
       ? (S.flags.turned_back
-        ? 'Дневник Даши раскрыл ловушку: письмо писала не она. Когда за спиной прозвучало её имя, Алёна обернулась — и встретилась взглядом с тем, кто ждал её под станцией тринадцать лет.'
-        : 'Дневник Даши раскрыл ловушку: письмо писала не она. Вспомнив слова мамы, Алёна не обернулась на зов Шёпота — и шагнула из тайного зала в темноту туннеля живой.')
+        ? 'Дневник Даши раскрыл ловушку: письмо писала не она. Когда за спиной прозвучало её имя, Алёна обернулась и встретилась взглядом с тем, кто ждал её под станцией тринадцать лет.'
+        : 'Дневник Даши раскрыл ловушку: письмо писала не она. Вспомнив слова мамы, Алёна не обернулась на зов Шёпота и шагнула из тайного зала в темноту туннеля живой.')
       : (S.flags.told_kai
         ? 'Такси увозит их сквозь дождь. Красная машина осталась у «Неона», а человек в форме явно никого не спасал.'
         : 'Мотор заурчал, и красная машина нырнула в ночной дождь. Алёна ещё не знает, что эта ночь только начинается.');
@@ -114,6 +120,21 @@ export async function openPanel(kind, arg) {
   const f = el.querySelector('button:not([disabled])'); if (f && kind !== 'journal' && kind !== 'inv') f.focus({ preventScroll: true });
   if (kind === 'present') el.querySelector('.pr-grid button')?.focus({ preventScroll: true });
 }
+// Экран «Твои решения» (как в играх Telltale): ключевые выборы главы по порядку и что они значат
+function recapRows() {
+  const f = S.flags, has = (id) => S.inv.includes(id) || S.clues.includes(id), r = [];
+  if (f.chase_done) r.push(['Ночь 1. Человек в форме', f.told_kai ? 'Ты доверилась Каю' : 'Ты промолчала', f.told_kai ? 'Кай это запомнит.' : 'Кай остался один. Он это запомнит.']);
+  if (f.mia_walk) r.push(['Ночь 1. Набережная', 'Ты погуляла с Дашей', 'Лисье слово сказано.']);
+  if (f.n2_door_opened || f.n2_door_silent) r.push(['Ночь 2. Голос за дверью', f.n2_door_opened ? 'Ты открыла дверь' : 'Ты не отозвалась', f.n2_door_opened ? 'Шёпот запомнил твой голос.' : 'Даша просила именно об этом.']);
+  if (f.kai_debt_free) r.push(['Расписка Кая', 'Ты её порвала', 'Монете больше нечем давить на Кая.']);
+  if (f.plate_to_lanskaya) r.push(['Номер машины', 'Ты отдала его Ланской', 'В участке № 4 у тебя есть союзник.']);
+  if (f.turned_back || f.stayed_still) r.push(['Финал. Зов за спиной', f.turned_back ? 'Ты обернулась' : 'Ты не обернулась', f.turned_back ? 'На запястье осталась лисья метка.' : 'Мамины слова спасли тебе жизнь.']);
+  r.push(['Комната «Обещание»', f.sec_promise_seen ? 'Найдена' : 'Не найдена', f.sec_promise_seen ? 'Кто-то пообещал и сдержал слово.' : 'Где-то в городе тебя ждёт одна тайная комната.']);
+  const sec = S.vars.secrets || 0, ch = S.vars.charms || 0;
+  r.push(['Тайники и лисички', `${sec} из 5 · ${ch} из 13`, sec >= 5 && ch >= 13 ? 'Ты нашла всё. Настоящая лиса.' : 'Не всё найдено. Лисье чутьё (V) подскажет.']);
+  return r;
+}
+
 // Что Алёна уносит в главу 2: вещи и решения, которые «выстрелят» в её финале
 function carryHTML() {
   const f = S.flags, has = (id) => S.inv.includes(id) || S.clues.includes(id), out = [];
@@ -138,7 +159,7 @@ function carryHTML() {
 
 export function closePanel(silent) {
   if (!G.panel) return;
-  if (G.panel === 'end') return;
+  if (G.panel === 'end' || G.panel === 'recap') return;
   // документ не закрывается в первые 0,7 с: Z/Enter, зажатые после реплики, не пролистают его непрочитанным
   if (G.panel === 'doc' && !silent && performance.now() - (G.docShownAt || 0) < 700) return;
   if (G.panel === 'doc') { const r = clearDocResolve(); G.panel = null; $('#panel').hidden = true; $('#panel').innerHTML = ''; if (!silent) sfx('journal'); r && r(); return; }
@@ -155,6 +176,7 @@ export async function onPanelClick(e) {
   const a = b.dataset.a;
   // экран конца главы: первые 2 с кнопки не срабатывают, чтобы Z/Enter после последней реплики не закрыли его непрочитанным
   if (G.panel === 'end' && performance.now() - (G.endShownAt || 0) < 2000) return;
+  if (G.panel === 'recap' && performance.now() - (G.endShownAt || 0) < G.recapWait) return;   // пока решения появляются
   if (a === 'close') closePanel();
   else if (a === 'back') { if (G.mode === 'title') closePanel(); else openPanel('pause'); }
   else if (a === 'journal') openPanel('journal');
@@ -164,6 +186,7 @@ export async function onPanelClick(e) {
   else if (a === 'save-slot') { await Saves.write(b.dataset.s, snapshot()); sfx('save'); toast(`Сохранено в слот ${b.dataset.s}`); openPanel('save'); }
   else if (a === 'load-slot') { const s = await Saves.read(b.dataset.s); if (s) { G.panel = null; $('#panel').hidden = true; startGame(s); } }
   else if (a === 'title') { if (G.mode === 'play' && S.quest !== 'done' && G.busy === 0) autosave(true); G.panel = null; $('#panel').hidden = true; setS(null); G.busy = 0; G.movers = []; showTitle(); }
+  else if (a === 'recap-next') { openPanel('end'); }
   else if (a === 'new-yes') { G.panel = null; $('#panel').hidden = true; newGame(); }
   else if (a === 'rebind-reset') { resetKeys(); openPanel('settings'); }
   else if (a === 'rebind') {

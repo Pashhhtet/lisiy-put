@@ -381,3 +381,13 @@ button{transition:transform .12s cubic-bezier(.2,.9,.3,1.3),background-color .15
 .doom{position:fixed;inset:0;z-index:85;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6em;background:#000}
 .doom canvas{width:min(100vw,calc(92vh*16/9));aspect-ratio:16/9;image-rendering:pixelated;cursor:crosshair}
 .doom p{margin:0;color:#9c8ca8;font-size:.8em}
+
+/* экран «Твои решения» */
+.recap h2{margin:.1em 0 .6em}
+.recap .rc{list-style:none;padding:0;margin:0 0 1em}
+.recap .rc li{display:grid;grid-template-columns:1fr auto;gap:.1em .8em;padding:.45em 0;border-bottom:1px dashed rgba(255,255,255,.08);opacity:0;transform:translateY(6px);animation:rcIn .5s ease forwards;animation-delay:var(--d)}
+.recap .rc .rc-t{opacity:.65;font-size:.85em}
+.recap .rc b{color:var(--fox);text-align:right}
+.recap .rc em{grid-column:1/-1;font-style:normal;opacity:.75;font-size:.85em}
+.recap button{opacity:0;animation:rcIn .4s ease forwards;animation-delay:var(--d)}
+@keyframes rcIn{to{opacity:1;transform:none}}

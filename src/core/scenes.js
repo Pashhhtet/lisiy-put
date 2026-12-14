@@ -106,5 +106,5 @@ export async function endChapter() {
   S.quest = 'done';
   await fade(1);
   autosave(true);
-  openPanel('end');
+  openPanel('recap');   // сначала «Твои решения», потом итоговая карточка
 }

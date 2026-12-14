@@ -509,5 +509,11 @@
     "color": "#b48cdc",
     "voice": 760,
     "vtype": "soft"
+  },
+  "nika_mask": {
+    "name": "Высокая маска",
+    "color": "#9a8fb4",
+    "voice": 280,
+    "vtype": "breath"
   }
 }
