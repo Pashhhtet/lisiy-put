@@ -32,7 +32,11 @@
       "package.json",
       "!assets/_raw/**",
       "!assets/_old/**",
-      "!assets/_src/**"
+      "!assets/_src/**",
+      "!assets/icon.icns",
+      "!assets/icon.png",
+      "!assets/**/README.md",
+      "!assets/**/.gitkeep"
     ],
     "mac": {
       "category": "public.app-category.role-playing-games",
