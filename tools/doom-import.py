@@ -12,10 +12,14 @@ for f in sorted(glob.glob(f'{SRC}/kultist_*.*') + glob.glob(f'{SRC}/doom_ruka_*.
     for y in range(im.height):
         for x in range(im.width):
             r, g, b, a = px[x, y]
-            if (g > 180 and r < 120 and b < 120) or (r > 200 and b > 200 and g < 90): px[x, y] = (0, 0, 0, 0)
+            if (g > 150 and g > r * 1.5 and g > b * 1.5) or (r > 200 and b > 200 and g < 90): px[x, y] = (0, 0, 0, 0)
+            elif g > max(r, b) + 12: px[x, y] = (r, max(r, b), b, a)          # убрать зелёный отсвет фона
     bb = im.getbbox()
     if bb: im = im.crop(bb)
-    if name.startswith('kultist'): h = 48; w = max(1, round(im.width * h / im.height))
+    # стоящие кадры: высота 48; падение и лежащее тело: по ширине, чтобы тело было в масштабе стоящего
+    fit = {'kultist_smert1': ('h', 38), 'kultist_smert2': ('w', 40), 'kultist_smert3': ('w', 46)}.get(name, ('h', 48))
+    if name.startswith('kultist') and fit[0] == 'h': h = fit[1]; w = max(1, round(im.width * h / im.height))
+    elif name.startswith('kultist'): w = fit[1]; h = max(1, round(im.height * w / im.width))
     else: w = 96; h = max(1, round(im.height * w / im.width))
     small = im.resize((w, h), Image.Resampling.BOX)
     alpha = small.getchannel('A').point(lambda v: 255 if v > 110 else 0)

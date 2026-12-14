@@ -208,7 +208,7 @@ export function runDoom() {
       for (const o of orbs) { const s = project(o); if (s) list.push({ s, sp: SP.orb, k: 'orb' }); }
       list.sort((a, b) => b.s.dist - a.s.dist);
       for (const { s, sp, k } of list) {
-        const big = k === 'enemy' || k === 'exit', hgt = s.size * (big ? 0.95 : k === 'orb' ? 0.18 : 0.32), wid = hgt * sp.w / sp.h;
+        const big = k === 'enemy' || k === 'exit', hgt = s.size * (big ? 0.95 * (k === 'enemy' ? sp.h / 48 : 1) : k === 'orb' ? 0.18 : 0.32), wid = hgt * sp.w / sp.h;
         const floorY = VH / 2 + s.size / 2, top = k === 'orb' ? VH / 2 - hgt / 2 : floorY - hgt, left = s.sx - wid / 2, f = k === 'exit' || k === 'orb' ? 1 : fog(s.dist);
         for (let x = Math.max(0, left | 0); x < Math.min(SW, left + wid); x++) {
           if (s.dist >= zbuf[x]) continue;
@@ -223,7 +223,7 @@ export function runDoom() {
     }
     function hud(now) {
       // рука с пистолетом
-      const h = HAND[handFrame] || HAND[0], hw = 96, hh = 64, bx = Math.round(SW / 2 - hw / 2 + Math.sin(bob) * 3), by = Math.round(VH - hh + 6 + Math.abs(Math.cos(bob)) * 3);
+      const h = HAND[handFrame] || HAND[0], hw = h.width, hh = h.height, bx = Math.round(SW / 2 - hw / 2 + Math.sin(bob) * 3), by = Math.round(SH - hh + 8 + Math.abs(Math.cos(bob)) * 3);
       g.drawImage(h, bx, by, hw, hh);
       g.fillStyle = '#16121c'; g.fillRect(0, VH, SW, SH - VH); g.fillStyle = '#4a2c70'; g.fillRect(0, VH, SW, 1);
       g.font = '700 14px "Pixelify Sans", monospace'; g.textBaseline = 'middle';
