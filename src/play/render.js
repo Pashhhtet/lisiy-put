@@ -12,6 +12,8 @@ import { cameraOffset } from '../core/camera.js';
 import { visibleNpcs } from './movement.js';
 import { drawDebug } from '../world/debug.js';
 import { pigeons } from '../world/pigeon.js';
+import { drawCG } from '../world/cg.js';
+let lastT = 0;
 
 let BR = null; // [холст, контекст] драки (640×360 → блитится в 320×180 без сглаживания)
 export function render() {
@@ -45,6 +47,7 @@ export function render() {
 
   if (G.mode === 'play') renderDetective(g, G.cam, G.t);
   if (zm) g.restore();
+  { const now = performance.now() / 1000, dt = lastT ? Math.min(0.1, now - lastT) : 0; lastT = now; drawCG(g, dt); }
   if (G.bars > 0.01) { const bh = Math.round(24 * G.bars); g.fillStyle = '#000'; g.fillRect(0, 0, W, bh); g.fillRect(0, H - bh, W, bh); }
   const { ox, oy } = cameraOffset(G.cam);
   const showP = G.mode === 'play' && G.promptA > 0.05 && G.promptPos && !dialog.open && !G.panel;

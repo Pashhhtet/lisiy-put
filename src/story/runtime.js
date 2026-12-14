@@ -12,6 +12,7 @@ import { drawPrompt } from '../play/render.js';
 import { toast, updateHud } from '../ui/hud.js';
 import { openPanel } from '../ui/panels.js';
 import { runAim } from '../ui/minigame-aim.js';
+import { setCG, clearCG } from '../world/cg.js';
 
 const api = {
   scripts: () => D.scripts,
@@ -28,7 +29,8 @@ const api = {
   wait: (s) => new Promise((r) => setTimeout(r, s * 1000)),
   shake: (s) => { G.shake = s; },
   fade: (v) => fade(v),
-  go: (id, x, y, dir) => go(id, x, y, dir),
+  go: (id, x, y, dir) => { clearCG(); return go(id, x, y, dir); },
+  cg: (id, fx) => setCG(id, fx),
   npc: async (c) => {
     const n = G.map.npcs.find((k) => k.id === c.npc); if (!n) return;
     if (c.at) { n.x = c.at[0] * T + 8; n.y = c.at[1] * T + 14; S.flags['hide_' + n.id] = false; }
@@ -86,7 +88,7 @@ export async function runScript(s) {
   G.busy++;
   try { await runner.run(s); } catch (e) { console.error(e); }
   G.busy--;
-  if (!G.busy) { G.barsTo = 0; G.zoomTo = 1; } // сценарий закончился — кинополосы и наезд не должны «залипать»
+  if (!G.busy) { G.barsTo = 0; G.zoomTo = 1; setCG(null); } // сценарий закончился: кинополосы, наезд и иллюстрация не должны «залипать»
   if (G.dirty) autosave();
   updateHud();
 }

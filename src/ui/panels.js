@@ -14,6 +14,7 @@ import { showTitle } from './title.js';
 import { renderJournal, openInv, resetRead, onJournalClick } from './journal.js';
 import { openDocState, clearDocResolve, onDocClick } from './doc-reader.js';
 import { cityMapHTML, drawCityMap } from './citymap.js';
+import { ALBUM, albumSeen } from '../world/cg.js';
 import { REBINDABLE, KEYS as BKEYS, setKey, resetKeys, keyLabel } from '../brawl/keybinds.js';
 
 export const fmtTime = (s) => { s = Math.floor(s || 0); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h ? `${h} ч ${m} мин` : `${m} мин`; };
@@ -28,7 +29,11 @@ export async function openPanel(kind, arg) {
   if (kind === 'pause') {
     el.innerHTML = `<div class="card menu"><h2>Пауза</h2><p class="sub">${esc(S.place || '')} · ${esc(fmtTime(S.playTime))}</p>
       <button data-a="close">Продолжить</button><button data-a="journal">Дневник</button><button data-a="save">Сохранить</button>
-      <button data-a="load">Загрузить</button><button data-a="settings">Настройки</button><button data-a="title" class="ghost">Главное меню</button></div>`;
+      <button data-a="load">Загрузить</button><button data-a="settings">Настройки</button>${albumSeen().size ? '<button data-a="album">Альбом</button>' : ''}<button data-a="title" class="ghost">Главное меню</button></div>`;
+  } else if (kind === 'album') {
+    const seen = albumSeen(), view = panelArg && panelArg.view;
+    el.innerHTML = view ? `<div class="card album-view"><img src="assets/cg/${esc(view)}.png" alt=""><p>${esc((ALBUM.find(([i]) => i === view) || [])[1] || '')}</p><button data-a="album">Назад к альбому</button></div>`
+      : `<div class="card album"><h2>Альбом</h2><p class="sub">Открыто ${ALBUM.filter(([i]) => seen.has(i)).length} из ${ALBUM.length}. Картинки открываются в ключевых моментах истории.</p><div class="al-grid">${ALBUM.map(([i, t]) => seen.has(i) ? `<button data-a="album-view" data-id="${esc(i)}"><img src="assets/cg/${esc(i)}.png" alt=""><span>${esc(t)}</span></button>` : '<div class="al-lock"><span>?</span></div>').join('')}</div><button data-a="back" class="ghost">Назад</button></div>`;
   } else if (kind === 'save' || kind === 'load') {
     el.innerHTML = `<div class="card slots"><h2>${kind === 'save' ? 'Сохранить игру' : 'Загрузить игру'}</h2><div class="list"><p class="sub">Читаю сохранения…</p></div><button data-a="back" class="ghost">Назад</button></div>`;
     const list = await Saves.list(); if (G.panel !== kind) return;
@@ -153,6 +158,8 @@ export async function onPanelClick(e) {
   if (a === 'close') closePanel();
   else if (a === 'back') { if (G.mode === 'title') closePanel(); else openPanel('pause'); }
   else if (a === 'journal') openPanel('journal');
+  else if (a === 'album') openPanel('album');
+  else if (a === 'album-view') openPanel('album', { view: b.dataset.id });
   else if (a === 'save' || a === 'load' || a === 'settings') openPanel(a);
   else if (a === 'save-slot') { await Saves.write(b.dataset.s, snapshot()); sfx('save'); toast(`Сохранено в слот ${b.dataset.s}`); openPanel('save'); }
   else if (a === 'load-slot') { const s = await Saves.read(b.dataset.s); if (s) { G.panel = null; $('#panel').hidden = true; startGame(s); } }
