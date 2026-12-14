@@ -99,3 +99,12 @@
 - Данные: удалена мёртвая реплика p_bt_closed. Прогон всех 341 сценария по веткам выбора (2720 прогонов): без ошибок, все лабиринты проходимы.
 - Производительность: память стабильна (~6 МБ после 3 кругов по 23 картам), 60 fps в городе.
 - История git весит ~440 МБ из-за старых исходников (_raw/_old/_src) в прошлых коммитах. На сборку и обновления не влияет. Чистить только переписыванием истории с force push, по желанию.
+
+## 14.12, ночь: новые системы
+- Голоса: data/characters.json → vtype (soft/warm/bright/dry/rough/breath/chime/cat), audio.js VOICES, dialog.js слог на гласную.
+- Холодный старт в home_enter (до «Лисий Лог…»), персонаж mia_dark без портрета. Тизер главы 2 в конце fin_end (nika_mask).
+- Экран «Твои решения»: panels.js kind 'recap' (recapRows), затем 'end'.
+- Достижения: src/ui/achievements.js (localStorage lp_ach), проверка в runtime changed/give и в endChapter.
+- Мама в доме вечером: npc mom в home.tmj с if home_mom. Крыши: drawHouseTops поверх актёров.
+- Android: src/core/native.js (Capacitor: Preferences для сейвов, backButton, appStateChange, checkUpdate), mobile/ (package.json, capacitor.config.json, patch-android.mjs, иконки), tools/build-web.mjs, задача android в release.yml. Ключ: android-key/ (не в git) + секреты ANDROID_KEYSTORE, ANDROID_KEY_PASSWORD. APK: releases/latest/download/LisiyPut.apk.
+- Ждут картинок: воспоминания fb_1..fb_4 (промпты даны пользователю), подключить cg + альбом.
