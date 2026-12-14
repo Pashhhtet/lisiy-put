@@ -1,7 +1,7 @@
 {
   "name": "lisiy-put",
   "productName": "Лисий путь",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Пиксельное сюжетное приключение про девушку-лисицу Алёну",
   "main": "electron/main.cjs",
   "type": "module",
