@@ -5,7 +5,7 @@ const MAP = {
   KeyZ: 'act', Enter: 'act', Space: 'act', KeyE: 'act', Escape: 'pause', KeyP: 'pause',
   KeyC: 'journal', Tab: 'journal', KeyI: 'inventory', KeyB: 'inventory', KeyV: 'sense',
   Digit1: 'c1', Digit2: 'c2', Digit3: 'c3', Digit4: 'c4',
-  KeyM: 'mute', KeyX: 'run', ShiftLeft: 'run', ShiftRight: 'run', KeyF: 'quicksave', F2: 'debug', F3: 'devmenu',
+  KeyR: 'auto', KeyQ: 'skip', KeyM: 'mute', KeyX: 'run', ShiftLeft: 'run', ShiftRight: 'run', KeyF: 'quicksave', F2: 'debug', F3: 'devmenu',
   // меню отладки на Mac без Fn: клавиша слева от 1 (` / ё / §)
   Backquote: 'devmenu', IntlBackslash: 'devmenu'
 };

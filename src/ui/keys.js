@@ -1,7 +1,7 @@
 // Клавиши игры: onAction получает действия от engine/input.js и раздаёт их по режимам
 // (меню, драка, исследование). Связан с ui/panels.js, ui/hud.js, play/interact.js, story/detective.js.
 import { initAudio, sfx, setVol, getVol } from '../engine/audio.js';
-import { dialog, dialogKey } from '../story/dialog.js';
+import { dialog, dialogKey, toggleAuto, toggleSkip } from '../story/dialog.js';
 import { senseStart } from '../story/detective.js';
 import { interact } from '../play/interact.js';
 import { brawlAction } from '../brawl/brawl.js';
@@ -14,6 +14,7 @@ export function onAction(a, e, repeat) {
   initAudio();
   if (a === 'debug') { if (DEV && !repeat) G.debug = !G.debug; return true; }   // F2: отладка только при запуске из папки проекта
   // F3 — меню отладки: перемещение по локациям и сюжету
+  if ((a === 'auto' || a === 'skip') && G.mode !== 'title' && !G.panel) { if (!repeat) (a === 'auto' ? toggleAuto : toggleSkip)(); return true; }
   if (a === 'devmenu') { if (!repeat && G.mode === 'play') toggleDevMenu(); return true; }
   if (G.panel === 'dev') { if (a === 'pause') closeDevMenu(); return true; }
   if (G.mode === 'title') { if (a === 'pause' && G.panel) { closePanel(); return true; } return false; }

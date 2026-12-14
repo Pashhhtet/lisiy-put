@@ -7,14 +7,26 @@ import { forInput } from '../engine/input.js';
 
 const el = {}, por = { ctx: null };
 let cur = null, speed = 42, getState = () => null;
+// «Авто» (R): реплика листается сама после паузы на чтение; запоминается. «Пропуск» (Q): быстро до следующего выбора.
+let autoOn = (() => { try { return localStorage.getItem('lp_auto') === '1'; } catch { return false; } })(), skipOn = false, skipIdle = null;
 export const dialog = { get open() { return !!cur; }, get choosing() { return !!(cur && cur.choice); } };
 
 export function initDialog(stateFn) {
   for (const id of ['dlg', 'who', 'txt', 'opts', 'more', 'por']) el[id] = document.getElementById(id);
   getState = stateFn;
-  el.dlg.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; advance(); });
+  el.dlg.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; if (skipOn) { setSkip(false); return; } advance(); });
+  for (const b of el.dlg.querySelectorAll('#dlgctl button')) b.addEventListener('click', (e) => { e.stopPropagation(); (b.dataset.dc === 'auto' ? toggleAuto : toggleSkip)(); });
+  syncCtl();
 }
 export function setTextSpeed(v) { speed = v; }
+function syncCtl() {
+  const c = el.dlg && el.dlg.querySelector('#dlgctl'); if (!c) return;
+  c.querySelector('[data-dc=auto]').classList.toggle('on', autoOn);
+  c.querySelector('[data-dc=skip]').classList.toggle('on', skipOn);
+}
+function setSkip(v) { skipOn = v; clearTimeout(skipIdle); syncCtl(); }
+export function toggleAuto() { autoOn = !autoOn; try { localStorage.setItem('lp_auto', autoOn ? '1' : '0'); } catch {} if (autoOn) setSkip(false); syncCtl(); sfx('select'); }
+export function toggleSkip() { setSkip(!skipOn); sfx('select'); }
 
 function show(who, emo, thought) {
   const c = who ? look(who, getState()) : null;
@@ -39,7 +51,7 @@ function show(who, emo, thought) {
 export function say(who, text, emo, thought) {
   return new Promise((res) => {
     const lk = (who && look(who, getState())) || {};
-    cur = { who, full: forInput(String(text)), i: 0, acc: 0, res, voice: { p: lk.voice || 520, t: lk.vtype }, lastV: 0 };
+    cur = { who, full: forInput(String(text)), i: 0, acc: 0, res, voice: { p: lk.voice || 520, t: lk.vtype }, lastV: 0, autoT: 0 };
     el.opts.innerHTML = ''; el.txt.textContent = ''; el.more.hidden = true;
     show(who, emo, thought);
   });
@@ -69,7 +81,7 @@ function pick(k) {
   sfx('select');
   const r = cur.res; cur = null; el.opts.innerHTML = ''; hideSoon(); r(k);
 }
-function hideSoon() { setTimeout(() => { if (!cur) { el.dlg.hidden = true; el.dlg.classList.remove('talking'); por.sig = null; } }, 0); }
+function hideSoon() { if (skipOn) { clearTimeout(skipIdle); skipIdle = setTimeout(() => { if (!cur) setSkip(false); }, 2500); } setTimeout(() => { if (!cur) { el.dlg.hidden = true; el.dlg.classList.remove('talking'); por.sig = null; } }, 0); }
 
 const VOWEL = { а: 1, о: 0.94, у: 0.89, ы: 0.92, и: 1.12, е: 1.06, э: 1.03, я: 1.02, ю: 0.95, ё: 1, a: 1, o: 0.94, u: 0.9, i: 1.12, e: 1.06, y: 1.04 };
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
@@ -89,7 +101,7 @@ export function dialogKey(a, repeat = false) {
     else if (/^c\d$/.test(a)) { const k = +a[1] - 1; if (k < n) pick(k); }
     return true;
   }
-  if (a === 'act') advance();
+  if (a === 'act') { if (skipOn) { setSkip(false); return true; } advance(); }
   return true;
 }
 function advance() {
@@ -101,6 +113,14 @@ function advance() {
 export function updateDialog(dt) {
   tickPortraits(dt);
   if (!cur) return;
+  if (skipOn) {
+    if (cur.choice) { setSkip(false); }   // пропуск всегда останавливается на выборе
+    else { clearTimeout(skipIdle); cur.i = cur.full.length; el.txt.textContent = cur.full; cur.autoT = (cur.autoT || 0) + dt; if (cur.autoT >= 0.07) { advance(); } return; }
+  }
+  if (autoOn && !cur.choice && cur.i >= cur.full.length) {
+    cur.autoT = (cur.autoT || 0) + dt;
+    if (cur.autoT >= Math.min(6, 1.1 + cur.full.length * 0.045)) { advance(); return; }
+  }
   const talking = cur.i < cur.full.length;
   el.dlg.classList.toggle('talking', talking && !!cur.look);
   if (cur.i < cur.full.length) {
